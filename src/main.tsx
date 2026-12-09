@@ -5,6 +5,7 @@ import "./styles.css";
 import "./discovery.css";
 import "./shelf.css";
 import "./study.css";
+import "./study-motion.css";
 
 const root = document.getElementById("root")!;
 const app = <StrictMode><App /></StrictMode>;

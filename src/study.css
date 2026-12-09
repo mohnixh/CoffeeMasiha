@@ -1,5 +1,5 @@
-:root { --paper:#eeeee7; --ink:#222d27; --dark:#1b2b24; --accent:#4d6859; --soft:#e1e5dc; --muted:#58645c; --light:#f3f3e9; --highlight:#c4cbb2; --line:#263a2e30; background:var(--paper); color:var(--ink); }
-html { scroll-padding-top:30px; scrollbar-gutter:stable; }
+:root { --paper:#efe0c8; --ink:#38251a; --dark:#2b1c14; --accent:#8b512e; --soft:#e6d3b6; --muted:#705a48; --light:#fff2de; --highlight:#d8ad77; --line:#543b292e; background:var(--paper); color:var(--ink); }
+html { scroll-padding-top:calc(var(--header-height, 0px) + 24px); scrollbar-gutter:stable; }
 body { font-family:var(--font-sans); }
 ::selection { background:var(--accent); color:var(--light); }
 :is(a,button,input,textarea,summary,select):focus-visible { outline:2px solid var(--accent); outline-offset:5px; }
@@ -68,7 +68,7 @@ body { font-family:var(--font-sans); }
 .experience-description li::marker { font:12px ui-monospace,monospace; color:var(--accent); }
 .experience-description .experience-outcome { border-top:1px solid var(--line); padding-top:20px; margin-bottom:25px; color:var(--ink); }
 .experience-description .experience-status { font-size:12px!important; margin-top:18px; max-width:430px; }
-.study-lab { background:var(--dark); color:var(--light); --line:#eef3e130; --muted:#bdc9bf; --accent:#c3cfae; }
+.study-lab { background:var(--dark); color:var(--light); --line:#f5dfbf30; --muted:#d4c2ab; --accent:#d8ad77; }
 .study-lab .study-section-head { color:var(--highlight); }
 .study-lab :is(button,input,textarea,a):focus-visible { outline-color:var(--highlight); }
 .lab-bench { display:grid; grid-template-columns:1fr .8fr 1.25fr; border-block:1px solid var(--line); padding:40px 0; }
@@ -81,7 +81,7 @@ body { font-family:var(--font-sans); }
 .lab-caution { font-size:12px; line-height:1.8; color:var(--muted); margin-top:28px; }
 .lab-vessel { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px 25px; border-inline:1px solid var(--line); color:var(--highlight); }
 .lab-vessel svg { width:100%; max-width:230px; height:auto; }
-.vessel-liquid { fill:#8da78d; opacity:.35; transition:y .35s ease,height .35s ease; }
+.vessel-liquid { fill:#c28c55; opacity:.35; transition:y .35s ease,height .35s ease; }
 .water-output { display:grid; text-align:center; gap:5px; margin:20px 0; }
 .water-output strong { font:400 58px/1 var(--font-sans); letter-spacing:-.05em; font-variant-numeric:tabular-nums; color:var(--light); }
 .water-output span { font-size:14px; }
@@ -94,7 +94,7 @@ body { font-family:var(--font-sans); }
 .lens-prompt p { font-size:14px; line-height:1.8; color:var(--muted); }
 .lab-notebook label { display:block; margin:20px 0 12px; font-size:14px; }
 .lab-notebook textarea { width:100%; border:1px solid var(--line); background:#ffffff08; color:var(--light); padding:13px; resize:vertical; font:16px/1.6 var(--font-sans); }
-.lab-notebook textarea::placeholder { color:#b0c0b4; }
+.lab-notebook textarea::placeholder { color:#cdb79b; }
 .study-text-link { display:inline-block; padding:12px 0; border:0; border-bottom:1px solid currentColor; background:transparent; color:inherit; cursor:pointer; font-size:14px; min-height:44px; }
 .notebook-actions { display:grid; gap:12px; justify-items:start; }
 .notebook-actions span { font-size:12px; color:var(--muted); }
@@ -108,7 +108,7 @@ body { font-family:var(--font-sans); }
 .space-images img { height:390px; }.space-images figure:nth-child(2) img { height:300px; }
 .space-images figcaption { font-size:12px; line-height:1.6; padding-top:12px; color:var(--muted); }
 .space-note { grid-column:1/-1; font-size:12px; line-height:1.8; color:var(--muted); border-top:1px solid var(--line); padding-top:20px; }
-.study-reference { background:#e4e7df; }
+.study-reference { background:#e8d8bf; }
 .reference-heading { margin:45px 0 35px; }.reference-heading>p { margin-top:20px; font-size:16px; line-height:1.8; color:var(--muted); max-width:600px; }
 .reference-drawer { border-top:1px solid var(--line); }.reference-drawer:last-of-type { border-bottom:1px solid var(--line); }
 .reference-drawer>summary { display:flex; align-items:center; gap:25px; padding:28px 0; cursor:pointer; list-style:none; }
@@ -116,15 +116,15 @@ body { font-family:var(--font-sans); }
 .reference-drawer>summary>span:first-child { font:500 34px/1.2 var(--font-display); }.reference-drawer>summary small { font-size:14px; margin-left:auto; color:var(--muted); }
 .drawer-plus { flex-shrink:0; position:relative; width:20px; height:20px; }.drawer-plus::before,.drawer-plus::after { content:''; width:16px; height:1px; position:absolute; left:2px; top:10px; background:var(--ink); }.drawer-plus::after { transform:rotate(90deg); transition:transform .25s; }.reference-drawer[open]>summary .drawer-plus::after { transform:rotate(0); }
 .reading-list { margin-top:50px; display:grid; grid-template-columns:1fr 1fr; gap:15px 40px; }.reading-list>p { grid-row:span 3; }.reading-list a { display:flex; justify-content:space-between; gap:20px; border-bottom:1px solid var(--line); padding:12px 0; font-size:14px; }.reading-list a span { font-size:12px; color:var(--muted); }
-.study-footer { background:var(--dark); color:var(--light); padding-bottom:0; overflow:hidden; --accent:var(--highlight); --line:#eef3e130; }
-.footer-inquiry { display:grid; grid-template-columns:1.2fr 1fr; gap:10vw; margin:45px 0 70px; }.footer-inquiry p { font-size:16px; line-height:1.8; color:#c4cec4; margin-bottom:20px; }.study-footer .study-button { background:var(--light); color:var(--dark); }.study-footer .study-button:hover { background:var(--highlight); }.footer-inquiry span { display:block; font-size:12px; color:#c4cec4; margin-top:18px; }
-.study-footer-bottom { border-top:1px solid var(--line); padding-top:25px; display:flex; justify-content:space-between; gap:25px; font-size:12px; line-height:1.8; color:#c4cec4; }
+.study-footer { background:var(--dark); color:var(--light); padding-bottom:0; overflow:hidden; --accent:var(--highlight); --line:#f5dfbf30; }
+.footer-inquiry { display:grid; grid-template-columns:1.2fr 1fr; gap:10vw; margin:45px 0 70px; }.footer-inquiry p { font-size:16px; line-height:1.8; color:#d4c2ab; margin-bottom:20px; }.study-footer .study-button { background:var(--light); color:var(--dark); }.study-footer .study-button:hover { background:var(--highlight); }.footer-inquiry span { display:block; font-size:12px; color:#d4c2ab; margin-top:18px; }
+.study-footer-bottom { border-top:1px solid var(--line); padding-top:25px; display:flex; justify-content:space-between; gap:25px; font-size:12px; line-height:1.8; color:#d4c2ab; }
 .study-endmark { font:500 15vw/.95 var(--font-display); letter-spacing:-.065em; margin:55px 0 -10px; }
-@keyframes study-fade { from { opacity:.5; } to { opacity:1; } }
-/* The existing reference tools follow the new mineral palette. */
+@keyframes study-fade { from { opacity:.3; transform:translateY(10px); } to { opacity:1; transform:none; } }
+/* Reference tools share the warm parchment and espresso palette. */
 .reference-drawer .section-shell { padding:45px 28px; }.reference-drawer .cups,.reference-drawer .shelf-page,.brew-dialog { background:var(--paper); color:var(--ink); }
 .reference-drawer .shelf-opening { background:var(--soft); }.reference-drawer .shelf-opening h2 { font-size:42px; }.reference-drawer .shelf-opening-image { max-height:300px; border-radius:2px; }.reference-drawer .shelf-inline .shelf-beans { max-width:none; }
-.coffee-finder { background:var(--soft); border-color:var(--line); border-radius:2px; }.bean-photo { background:#e7e9e0; }.bean-roast-label { color:var(--ink); }.shelf-shopping-note { background:var(--soft); }.shelf-grind { --line:#eef3e130; }.study-shell .shelf-grind em { color:var(--highlight); }
+.coffee-finder { background:var(--soft); border-color:var(--line); border-radius:2px; }.bean-photo { background:#e9d7bd; }.bean-roast-label { color:var(--ink); }.shelf-shopping-note { background:var(--soft); }.shelf-grind { --line:#f5dfbf30; }.study-shell .shelf-grind em { color:var(--highlight); }
 .cups-heading { margin-top:20px; }.cups-heading h2 { font-family:var(--font-display); }.cup-card:nth-child(even) { margin-top:0; }.cup-photo { aspect-ratio:4/5; max-height:280px; }.cup-photo img { transform:none; filter:none; }.cup-card h3 { font-size:30px; }.cup-card:nth-last-child(2):nth-child(4n + 1) { grid-column:auto; }
 .cup-note,.bean-thought,.bean-notes,.finder-intro>p,.finder-result p:not(.eyebrow),.brew-intro,.brew-prep li,.brew-prep p,.brew-steps p,.brew-tip p { font-size:16px; }.cup-mood,.cup-detail,.cup-footer,.collection-caption,.collection-note,.brew-footnote,.brew-source,.brew-facts dt,.finder-footnote { font-size:12px; }.finder-questions legend,.finder-options label>span,.finder-result button,.finder-status,.temperature-tabs button,.brew-facts dd,.brew-timer button { font-size:14px; }.brew-timer button { min-height:44px; }.brew-content h3 { font-size:29px; }.brew-steps h4 { font-size:17px; }.brew-tip { background:var(--soft); }.brew-content>.eyebrow,.finder-intro .eyebrow { font-size:12px; }.brew-dialog-scroll { scrollbar-color:var(--accent) var(--paper); }.shelf-filter-buttons button,.shelf-page label { font-size:14px; }.shelf-notes,.shelf-opening-copy>p:not(.eyebrow),.shelf-directory>p:not(.eyebrow),.shelf-grind p { font-size:16px; }
 @media (max-width:1050px) {

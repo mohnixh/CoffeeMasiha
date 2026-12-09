@@ -17,18 +17,19 @@ npm run lint
 
 ## Experience
 
-- Original mineral-green and warm-grey visual identity with supplied process photography.
+- Warm parchment, espresso, and copper visual identity with supplied process photography and original line illustrations.
 - Three proposed experience formats with learning outcomes and email enquiries. No bookings, payments, or fabricated availability.
 - Interactive filter-brew ratio study, three sensory observation prompts, and a downloadable plain-text notebook. Notes stay in component memory until reload or navigation; no database or analytics collection.
 - Field-notes drawers retain sixteen preparations, the coffee finder, accessible native brewing dialogs, step tracking, and pauseable timers.
 - Independent bean and roaster library with search and filters. Reference prices retain their explicit review date; purchases happen with the roaster.
-- Lenis wheel and anchor scrolling, native touch scrolling, reduced-motion support, and working deep links into collapsed reference drawers.
+- Lenis wheel and anchor scrolling, a sticky section-aware header, staggered reveals, gentle desktop image parallax, and animated experience controls. Native touch scrolling and reduced-motion preferences are respected; deep links open collapsed reference drawers.
 
 ## Source
 
 - `src/components/StudyHome.tsx`: philosophy, experiences, space, reference drawers, and contact.
 - `src/components/BrewLab.tsx`: ratio calculation, sensory prompts, and note export.
-- `src/study.css`: identity, page layouts, and responsive adaptations.
+- `src/study.css`, `src/study-motion.css`: warm identity, responsive layouts, and motion details.
+- `src/components/StudyDiagram.tsx`: original provenance, brewing, and sensory line illustrations.
 - `src/useScrollExperience.ts`: scroll lifecycle, anchor navigation, and dialog scroll locking.
 - `src/components/MenuSection.tsx`, `BrewGuide.tsx`, `BrewTimer.tsx`, `CoffeeFinder.tsx`: retained preparation tools.
 - `src/components/CoffeeShelf.tsx`, `src/data/shelf.ts`: independent roaster reference.
