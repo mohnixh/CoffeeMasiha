@@ -55,7 +55,7 @@ export const coffees: Coffee[] = [
   },
   {
     id: "aeropress", name: "AeroPress", mood: "For the curious soul", temperature: "warm", family: "Immersion", time: "2 min", grind: "Medium-fine",
-    note: "A short steep and a gentle press. A small ritual with room to experiment.", detail: "Steeped · Gently pressed",
+    note: "A short steep and a gentle press. A simple method with room to experiment.", detail: "Steeped · Gently pressed",
     ingredients: ["15 g coffee", "220 g filtered water at about 90°C"], equipment: "AeroPress, paper filter, sturdy mug, kettle, scale",
     steps: [{ title: "Stand it upright", text: "Fit a paper filter and fasten the filter cap. Stand the brewer upright on a sturdy mug, then add 15 g coffee." }, { title: "Add & stir", text: "Add 220 g hot water, stir gently, and insert the plunger just enough to make a seal." }, { title: "A short pause", text: "Allow the coffee to steep for 60 seconds.", seconds: 60 }, { title: "Press gently", text: "Press slowly and steadily over about 30 seconds. If it resists strongly, stop and use a coarser grind next time; do not force it." }],
     tip: "This is an upright recipe. Keep the mug and brewer stable throughout the press.", source: aeroSource,
@@ -69,7 +69,7 @@ export const coffees: Coffee[] = [
   },
   {
     id: "moka-pot", name: "Moka Pot", mood: "A stovetop morning", temperature: "warm", family: "Stovetop", time: "4–6 min", grind: "Medium-fine, not espresso-fine",
-    note: "A small stovetop pot, a deep brew, and a familiar morning ritual.", detail: "Stovetop · Deep & aromatic",
+    note: "A small stovetop pot, a deep brew, and a familiar start to the morning.", detail: "Stovetop · Deep & aromatic",
     ingredients: ["Coffee to loosely fill your pot’s basket", "Water to the maker’s fill line, below the valve"], equipment: "Moka pot, suitable stove, coffee grinder",
     steps: [{ title: "Fill the base", text: "Follow your pot’s instructions. Add water to its fill line without covering the safety valve." }, { title: "Fill, never tamp", text: "Loosely fill the basket with moka-ground coffee and level it. Do not compress the grounds. Clean the rim and assemble securely." }, { title: "Use gentle heat", text: "Heat on low to medium. Keep the flame under the base, away from the handle, and attend the pot as the coffee rises." }, { title: "Finish softly", text: "Remove from heat as the flow becomes pale and begins to sputter. Pour the coffee; let the pot cool fully before opening it." }],
     tip: "Use the full basket and the correct water level for your pot’s size. It makes concentrated coffee, not machine espresso.", source: { label: "Bialetti · Moka Express instructions", url: "https://m.media-amazon.com/images/I/913VOwvygKL.pdf" },
@@ -103,7 +103,7 @@ export const coffees: Coffee[] = [
     tip: "The ice is part of the recipe’s total water. Do not brew a full hot-water recipe and simply add lots of ice.", source: harioSource,
   },
   {
-    id: "iced-aeropress", name: "Iced AeroPress", mood: "A little summer ritual", temperature: "iced", family: "Immersion", time: "2 min", grind: "Medium-fine",
+    id: "iced-aeropress", name: "Iced AeroPress", mood: "A little summer pause", temperature: "iced", family: "Immersion", time: "2 min", grind: "Medium-fine",
     note: "A concentrated press, chilled and opened up with water. Bright and refreshing.", detail: "Pressed · Chilled · Clear",
     ingredients: ["18 g coffee", "120 g hot filtered water at about 90°C", "80 g plain ice + 40 g cold water"], equipment: "AeroPress, paper filter, sturdy heatproof mug, scale, glass",
     steps: [{ title: "Set up upright", text: "Fasten the filtered cap and stand the AeroPress on a sturdy heatproof mug. Add 18 g coffee." }, { title: "Brew stronger", text: "Add 120 g hot water and stir gently. Insert the plunger to make a seal and steep for 60 seconds.", seconds: 60 }, { title: "Press slowly", text: "Press gently into the mug over about 30 seconds. Never press onto a fragile drinking glass." }, { title: "Chill & dilute", text: "In a separate glass, combine 80 g ice and 40 g cold water. Pour the brewed coffee over it and stir." }],

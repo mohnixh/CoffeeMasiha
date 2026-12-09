@@ -21,7 +21,7 @@ export function BrewLab() {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     setExported(true);
   };
-  return <section className="study-lab study-shell" id="ritual" aria-labelledby="lab-title">
+  return <section className="study-lab study-shell" id="practice" aria-labelledby="lab-title">
     <div className="study-section-head"><p className="study-label">The practice / a small experiment</p><span>Precision creates room for discovery.</span></div>
     <div className="lab-heading"><h2 id="lab-title">Change one thing.<br /><em>Notice everything.</em></h2><p>A scale gives you a repeatable starting point. Your senses tell you what to explore next. Begin with a filter-brew ratio, then make notes about the cup.</p></div>
     <div className="lab-bench">

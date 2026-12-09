@@ -18,7 +18,7 @@ const suggestions: Record<`${Temperature}-${Character}-${Pace}`, { id: string; r
   ],
   "warm-bold-unhurried": [
     { id: "french-press", reason: "Four minutes of stillness, then a full-bodied cup." },
-    { id: "moka-pot", reason: "A deep stovetop brew with a ritual of its own." },
+    { id: "moka-pot", reason: "A deep stovetop brew worth taking your time over." },
     { id: "turkish", reason: "An unfiltered, slowly heated cup with plenty of presence." },
   ],
   "iced-gentle-quick": [

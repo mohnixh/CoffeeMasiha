@@ -47,7 +47,7 @@ export function BrewGuide({ coffee, returnFocus, onClose }: { coffee: Coffee; re
         <h2 id="brew-title">{coffee.name}</h2><p className="brew-intro">{coffee.note}</p>
         <dl className="brew-facts"><div><dt>Take your time</dt><dd>{coffee.time}</dd></div><div><dt>The grind</dt><dd>{coffee.grind}</dd></div></dl>
         <div className="brew-prep"><div><h3>What goes in</h3><ul>{coffee.ingredients.map(item => <li key={item}>{item}</li>)}</ul></div><div><h3>What you’ll use</h3><p>{coffee.equipment}</p></div></div>
-        <div className="brew-method-heading"><h3>The little ritual</h3><span role="status">{completed.length} / {coffee.steps.length} steps</span></div>
+        <div className="brew-method-heading"><h3>The brewing method</h3><span role="status">{completed.length} / {coffee.steps.length} steps</span></div>
         <div className="brew-completion" aria-hidden="true"><i style={{ width: `${completed.length / coffee.steps.length * 100}%` }} /></div>
         <div className="brew-companion" aria-hidden="true"><div className="companion-cup"><span style={{ height: `${completed.length / coffee.steps.length * 85}%` }} /></div><p>{completed.length === coffee.steps.length ? "A moment, made by you." : "A little closer with every step."}</p></div>
         <ol className="brew-steps">{coffee.steps.map((step, i) => <li key={step.title} className={completed.includes(i) ? "step-done" : ""}>
