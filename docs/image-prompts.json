@@ -101,6 +101,14 @@
       "id": "ritual-bloom-v2",
       "path": "public/ritual-bloom-v2.jpg",
       "prompt": "Use case photorealistic-natural. Create one premium cinematic landscape editorial coffee photograph, 1536x1024, designed as a companion image to a dark olive ceramic black coffee cup on warm travertine. Subject: the patient act of pour-over brewing. A handmade matte olive ceramic ribbed cone dripper with a realistic white paper filter, resting correctly on a thick-walled clear glass server, freshly ground coffee blooming dark and golden inside the paper filter while a thin stream of hot water enters from the spout of a tasteful brass gooseneck kettle from the upper right, kettle itself mostly out of frame. Three-quarter slightly elevated angle to see the wet grounds and the black brewed coffee in the glass below, equipment on right 55% of image, generous dark warm olive negative space on the left for text. Warm travertine counter, folded olive linen, subtle steam, the same golden raking window light from upper left, rich dark background, realistic coffee detail, beautiful premium medium-format editorial still-life. No AeroPress, no plastic equipment tower, no suspended impossible brewer, no milk, no cream, no sugar, no food, no logos, no writing, no people. One coherent physical scene, not a collage."
+    },
+    {
+      "id": "brewing-bench",
+      "path": "public/study/brewing-bench.jpg",
+      "responsive_path": "public/study/brewing-bench-small.jpg",
+      "date": "2026-12-09",
+      "mode": "Built-in image_gen",
+      "prompt": "Create a premium editorial photograph for CoffeeMasiha, a conceptual black-coffee study and tasting website. Portrait 4:5 composition. Warm parchment plaster wall, walnut and dark brown stone brewing bench. A beautifully restrained arrangement: a clear glass conical pour-over dripper with folded paper filter sitting correctly on a glass carafe containing dark amber black coffee, small matte espresso-brown ceramic cup filled with black coffee in foreground, precise compact brass-and-steel hand grinder, a small unbranded digital scale under the carafe, gooseneck kettle set farther back. Only coffee and water, absolutely no milk or latte art, no food. Sideways late-afternoon window light, long soft shadows, warm copper highlights on glass, tactile ceramic surfaces, muted rich tones, slight photographic grain, detailed believable equipment. Intimate high-end still life, authentic independent craft magazine photography, not generic stock. Main subjects clearly legible in central lower two thirds, modest quiet negative space above. Natural lens perspective 50mm, no fish eye, no excessive shallow focus. No text, logos, labels, watermarks, people or hands. This is a concept photograph of the process, not a real venue. Output a single finished photograph."
     }
   ]
 }

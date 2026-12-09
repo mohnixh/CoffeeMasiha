@@ -44,7 +44,7 @@ export const coffees: Coffee[] = [
     note: "A gentle spiral of water. A clear cup that lets the bean speak.", detail: "Paper filter · Slow pour",
     ingredients: ["15 g coffee", "250 g filtered water at about 93°C"], equipment: "V60 dripper, paper filter, kettle, grinder, scale, server",
     steps: [{ title: "Rinse & ready", text: "Rinse the filter in the dripper, discard the rinse water, then add 15 g medium-fine coffee. Level the bed." }, { title: "Let it bloom", text: "Pour 45 g water evenly over the grounds. Swirl gently to wet any dry pockets, then wait about 30 seconds.", seconds: 30 }, { title: "Pour in circles", text: "Slowly add water in two pours, bringing the total to 250 g. Keep the stream gentle and avoid pouring down the paper walls." }, { title: "Let it finish", text: "Allow the water to drain; aim for roughly 2½–3½ minutes overall. Swirl the server and pour." }],
-    tip: "Adjust the grind rather than forcing a precise finish time. Every bean drains a little differently.", source: harioSource,
+    tip: "Adjust the grind rather than forcing a precise finish time. Every bean drains a little differently.", source: { label: "Hario · V60 brewing guides", url: "https://www.hario.co.uk/pages/brew-guides-v60" },
   },
   {
     id: "chemex", name: "Chemex", mood: "Clarity worth sharing", temperature: "warm", family: "Filter", time: "4–5 min", grind: "Medium-coarse",
@@ -124,8 +124,4 @@ export const coffees: Coffee[] = [
     tip: "This one needs specialist equipment. Its texture comes from nitrogen, not milk, cream, or sugar.",
   },
 ];
-export const coffeeCollection = {
-  warm: coffees.filter(coffee => coffee.temperature === "warm"),
-  iced: coffees.filter(coffee => coffee.temperature === "iced"),
-};
 export const coffeeImage = (coffee: Coffee) => `/coffee/${coffee.id}.jpg`;

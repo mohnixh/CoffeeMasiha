@@ -59,7 +59,7 @@ Potential revenue streams: hosted public tastings, small-group brewing workshops
 
 ## Website implementation
 
-The homepage establishes the philosophy and three proposed formats. The brew study calculates water from dose and ratio, supports sensory prompts and a downloadable local notebook. It does not predict extraction or flavour, store personal data, or accept payments. Existing recipes, timers, the coffee finder, and independent roaster links remain in the field-notes library.
+The homepage establishes the philosophy and three proposed formats. The brew study calculates water from dose and ratio, supports sensory prompts and a downloadable local notebook. It does not predict extraction or flavour, store personal data, or accept payments. The main coffee collection presents sixteen preparation guides, timers, search, and a coffee finder. Three paired tasting studies connect preparation with sensory observation. Independent roaster links remain in the field-notes library.
 
 Experience enquiries open the visitor’s email app. There is no confirmed booking, waiting-list database, or automated follow-up. The supplied photographs communicate the intended process; captions make clear that they do not show an operating CoffeeMasiha venue. Confirm their publication rights before broader marketing reuse.
 

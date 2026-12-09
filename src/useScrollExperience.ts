@@ -30,7 +30,14 @@ export function useScrollExperience() {
       const imageBounds = images.map(image => image.getBoundingClientRect());
       progress?.style.setProperty('--progress', String(total > 0 ? Math.min(1, Math.max(0, window.scrollY / total)) : 0));
       header?.classList.toggle('is-scrolled', window.scrollY > 24);
-      const current = sectionBounds.reduce((selected, rect, index) => rect.top <= headerHeight + height * .28 ? index : selected, -1);
+      let current = -1;
+      let closestTop = -Infinity;
+      sectionBounds.forEach((rect, index) => {
+        if (rect.top <= headerHeight + height * .28 && rect.top > closestTop) {
+          current = index;
+          closestTop = rect.top;
+        }
+      });
       if (current !== activeSection) {
         links.forEach((link, index) => {
           if (index === current) link.setAttribute('aria-current', 'location');
@@ -66,7 +73,7 @@ export function useScrollExperience() {
       schedule();
     };
     const revealTargets = [...document.querySelectorAll<HTMLElement>(
-      '.title-mask > *, .study-hero-intro, .study-hero-body, .hero-specification, .study-hero-image, .study-section-head, .philosophy-lead > *, .study-pillars article, .experience-heading > *, .experience-choices, .lab-heading > *, .lab-bench, .space-heading, .space-images figure, .reference-heading, .reference-drawer, .reading-list, .footer-inquiry > *, .study-endmark'
+      '.coffee-introduction > *, .coffee-spotlight, .coffee-browse-heading, .coffee-filter-bar, .tasting-heading > *, .tasting-tabs, .tasting-panel, .title-mask > *, .study-hero-intro, .study-hero-body, .hero-specification, .study-hero-image, .study-section-head, .philosophy-lead > *, .study-pillars article, .experience-heading > *, .experience-choices, .lab-heading > *, .lab-bench, .space-heading, .space-images figure, .reference-heading, .reference-drawer, .reading-list, .footer-inquiry > *, .study-endmark'
     )];
     const reveal = new IntersectionObserver(entries => {
       entries.forEach(entry => {
