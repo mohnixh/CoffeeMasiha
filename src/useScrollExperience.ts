@@ -11,7 +11,13 @@ export function useScrollExperience() {
     const touch = window.matchMedia('(pointer: coarse)');
     const progress = document.querySelector<HTMLElement>('.reading-progress');
     const header = document.querySelector<HTMLElement>('.study-header');
-    const imageSelector = '.study-hero-image, .space-image-window, .spotlight-photo, .experience-photo-stack, .tasting-photo';
+    const imageSelector = '.study-hero-image, .experience-photo-stack, .tasting-photo';
+    const story = document.querySelector<HTMLElement>('.coffee-story')!;
+    const storyStage = story.querySelector<HTMLElement>('.story-stage')!;
+    const chapters = [...story.querySelectorAll<HTMLElement>('.story-chapter')];
+    const tracks = [...story.querySelectorAll<HTMLElement>('.story-progress > span')];
+    const roomy = window.matchMedia('(min-width:900px) and (min-height:720px)');
+    let enhanced = false;
     const images = new Set<HTMLElement>();
     const links = [...document.querySelectorAll<HTMLAnchorElement>('.study-header nav a')];
     const sections = links.map(link => document.getElementById(link.hash.slice(1))!);
@@ -24,9 +30,44 @@ export function useScrollExperience() {
     let headerHeight = 0;
     let activeSection = -1;
 
+    const configureStory = () => {
+      enhanced = roomy.matches && !preference.matches;
+      story.dataset.enhanced = String(enhanced);
+      chapters.forEach(chapter => {
+        if (enhanced) delete chapter.dataset.scrollReveal;
+        if (!enhanced) {
+          chapter.removeAttribute('aria-hidden');
+          chapter.style.removeProperty('--chapter-opacity');
+          chapter.style.removeProperty('--copy-opacity');
+          chapter.style.removeProperty('--chapter-shift');
+          chapter.style.removeProperty('--photo-shift');
+          chapter.style.removeProperty('--photo-zoom');
+        }
+      });
+    };
+    configureStory();
     const update = () => {
       const height = window.innerHeight;
       const total = document.documentElement.scrollHeight - height;
+      if (enhanced) {
+        const rect = story.getBoundingClientRect();
+        const travel = Math.max(1, rect.height - storyStage.offsetHeight);
+        const p = Math.max(0, Math.min(1, (headerHeight - rect.top) / travel));
+        const phase = Math.max(0, Math.min(2, p * 2.4 - .2));
+        const active = Math.round(phase);
+        chapters.forEach((chapter, index) => {
+          const weight = Math.max(0, 1 - Math.abs(phase - index));
+          const opacity = weight * weight * (3 - 2 * weight);
+          chapter.style.setProperty('--chapter-opacity', opacity.toFixed(4));
+          // Photographs blend; copy fades out before the next heading appears.
+          chapter.style.setProperty('--copy-opacity', String(Math.max(0, Math.min(1, (weight - .5) * 6))));
+          chapter.style.setProperty('--chapter-shift', `${((index - phase) * 32).toFixed(2)}px`);
+          chapter.style.setProperty('--photo-shift', `${((index - phase) * 24).toFixed(2)}px`);
+          chapter.style.setProperty('--photo-zoom', (1.02 + (1 - weight) * .08).toFixed(4));
+          chapter.setAttribute('aria-hidden', String(index !== active));
+          tracks[index].style.setProperty('--chapter-fill', String(Math.max(0, Math.min(1, p * 3 - index))));
+        });
+      }
       const sectionBounds = sections.map(section => section.getBoundingClientRect());
       const imageList = [...images];
       const imageBounds = imageList.map(image => image.getBoundingClientRect());
@@ -72,6 +113,7 @@ export function useScrollExperience() {
     };
     const configure = () => {
       lenis?.destroy();
+      configureStory();
       animations.forEach(animation => animation.cancel());
       animations.clear();
       if (preference.matches) revealTargets.forEach(element => delete element.dataset.scrollReveal);
@@ -81,29 +123,30 @@ export function useScrollExperience() {
       schedule();
     };
     const revealSelector = [
-      '.coffee-introduction > *', '.spotlight-photo', '.spotlight-copy', '.spotlight-choices',
-      '.coffee-browse-heading', '.coffee-filter-bar', '.cups-grid > .cup-card', '.coffee-finder',
+      '.coffee-introduction > *', '.coffee-filter-bar', '.cups-grid > .cup-card', '.coffee-finder',
       '.tasting-heading > *', '.tasting-tabs', '.tasting-cups > article', '.tasting-instructions',
-      '.title-mask > *', '.study-hero-intro', '.study-hero-body', '.hero-actions', '.hero-specification',
-      '.study-hero-image', '.study-section-head', '.philosophy-lead > *', '.study-pillars article',
-      '.experience-heading > *', '.experience-choices', '.experience-photo-stack', '.experience-description',
-      '.lab-heading > *', '.lab-bench', '.space-heading', '.space-images figure',
-      '.reference-heading', '.reference-return', '.reference-drawer', '.reading-list',
-      '.footer-inquiry > *', '.study-endmark',
+      '.title-mask > *', '.study-hero-intro', '.hero-actions', '.hero-signature', '.study-hero-image',
+      '.study-section-head', '.experience-heading > *', '.experience-menu', '.experience-photo-stack',
+      '.lab-heading > *', '.lab-bench', '.resource-heading', '.reference-drawer',
+      '.footer-inquiry > *', '.study-endmark', '.coffee-story:not([data-enhanced=true]) .story-chapter',
     ].join(',');
     const revealTargets = new Set<HTMLElement>();
     const runningReveals = new Map<HTMLElement, Animation>();
     const reveal = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
+        if (enhanced && (entry.target as HTMLElement).classList.contains('story-chapter')) {
+          reveal.unobserve(entry.target);
+          return;
+        }
         const element = entry.target as HTMLElement;
         reveal.unobserve(element);
         element.dataset.revealed = 'true';
         delete element.dataset.scrollReveal;
         if (preference.matches || element.contains(document.activeElement)) return;
         const title = element.parentElement?.classList.contains('title-mask');
-        const photograph = element.matches('.study-hero-image, .spotlight-photo, .experience-photo-stack, .space-images figure');
-        const card = element.matches('.cup-card, .study-pillars article, .tasting-cups > article');
+        const photograph = element.matches('.study-hero-image, .experience-photo-stack');
+        const card = element.matches('.cup-card, .tasting-cups > article');
         const siblings = [...element.parentElement!.children];
         // Stagger within a visual row, rather than delaying an entire long collection.
         const row = siblings.filter(item => Math.abs((item as HTMLElement).offsetTop - element.offsetTop) < 80);
@@ -166,6 +209,11 @@ export function useScrollExperience() {
     document.addEventListener('focusin', showFocused);
 
     const measure = () => {
+      const nextEnhanced = roomy.matches && !preference.matches;
+      if (enhanced !== nextEnhanced) {
+        chapters.forEach(chapter => runningReveals.get(chapter)?.cancel());
+        configureStory();
+      }
       const nextHeight = header?.offsetHeight ?? 0;
       if (nextHeight !== headerHeight) {
         headerHeight = nextHeight;
@@ -177,13 +225,14 @@ export function useScrollExperience() {
     const goTo = (id: string, immediate = false, focus = false) => {
       const target = document.getElementById(id);
       if (!target) return;
-      const drawer = target.closest('details');
-      if (drawer) drawer.open = true;
+      let drawer = target.closest('details');
+      while (drawer) { drawer.open = true; drawer = drawer.parentElement?.closest('details') ?? null; }
       lenis?.resize();
       if (focus) {
         if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
         target.focus({ preventScroll: true });
       }
+      measure();
       if (lenis) lenis.scrollTo(id === 'top' ? 0 : target, { duration: 1.15, easing: easeOut, immediate, offset: 0 });
       else if (id === 'top') window.scrollTo({ top: 0, behavior: 'instant' });
       else target.scrollIntoView({ behavior: 'instant', block: 'start' });
@@ -219,6 +268,7 @@ export function useScrollExperience() {
     window.addEventListener('coffee:scroll-to', scrollToSection);
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', measure);
+    document.addEventListener('toggle', measure, true);
     window.addEventListener('hashchange', handleHash);
     preference.addEventListener('change', configure);
     touch.addEventListener('change', schedule);
@@ -244,6 +294,10 @@ export function useScrollExperience() {
       window.removeEventListener('coffee:scroll-to', scrollToSection);
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', measure);
+      document.removeEventListener('toggle', measure, true);
+      delete story.dataset.enhanced;
+      chapters.forEach(chapter => { chapter.removeAttribute('aria-hidden'); chapter.removeAttribute('style'); });
+      tracks.forEach(track => track.style.removeProperty('--chapter-fill'));
       window.removeEventListener('hashchange', handleHash);
       preference.removeEventListener('change', configure);
       touch.removeEventListener('change', schedule);

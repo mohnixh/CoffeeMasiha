@@ -17,21 +17,21 @@ npm run lint
 
 ## Experience
 
-- Warm parchment, espresso, and copper visual identity with supplied process photography and original line illustrations.
+- Warm parchment, espresso, and copper visual identity with supplied process photography and a labelled concept hero.
 - Three proposed experience formats with learning outcomes and email enquiries. No bookings, payments, or fabricated availability.
 - Interactive filter-brew ratio study, three sensory observation prompts, and a downloadable plain-text notebook. Notes stay in component memory until reload or navigation; no database or analytics collection.
-- A prominent coffee collection offers three photographic spotlights, six starting points, and all sixteen preparations with temperature, method, and equipment search. Native brewing dialogs retain step tracking and pauseable timers.
-- Three home tasting studies connect pairs of recipes to observation prompts and the sensory notebook.
+- Three starting coffees lead to a closed, searchable library of all sixteen preparations. Native brewing dialogs retain step tracking and pauseable timers.
+- Optional reference drawers hold three home tasting studies, the brew notebook, and independent bean recommendations.
 - The coffee finder and independent bean library offer further starting points.
 - Independent bean and roaster library with search and filters. Reference prices retain their explicit review date; purchases happen with the roaster.
-- Lenis wheel and anchor scrolling, a sticky section-aware header, staggered reveals, gentle desktop image parallax, and animated experience controls. Native touch scrolling and reduced-motion preferences are respected; deep links open collapsed reference drawers.
+- Lenis wheel and anchor scrolling, a three-chapter scroll-linked story, a sticky section-aware header, and staggered card reveals. Native touch scrolling and reduced-motion preferences are respected; deep links open collapsed reference drawers.
 
 ## Source
 
-- `src/components/StudyHome.tsx`: philosophy, experiences, space, reference drawers, and contact.
+- `src/components/StudyHome.tsx`: concise introduction, experiences, optional reference drawers, and contact.
 - `src/components/BrewLab.tsx`: ratio calculation, sensory prompts, and note export.
 - `src/study.css`, `src/study-motion.css`: warm identity, responsive layouts, and motion details.
-- `src/components/StudyDiagram.tsx`: original provenance, brewing, and sensory line illustrations.
+- `src/components/CoffeeStory.tsx`: Origin → Brew → Taste photographic chapters, with a readable static fallback.
 - `src/useScrollExperience.ts`: scroll lifecycle, anchor navigation, and dialog scroll locking.
 - `src/components/MenuSection.tsx`, `TastingStudies.tsx`, `coffee-discovery.css`: coffee discovery and paired tasting studies.
 - `src/components/BrewGuide.tsx`, `BrewTimer.tsx`, `CoffeeFinder.tsx`: preparation tools.
@@ -40,6 +40,7 @@ npm run lint
 - `src/styles.css`, `discovery.css`, `shelf.css`: reference-library and guide styles.
 - `public/study/`: compressed user-supplied references plus a labelled AI-created brewing-bench hero in two responsive sizes; none depict an operating CoffeeMasiha venue.
 - `public/coffee/`: AI-generated recipe illustrations, labelled in the library.
+- `docs/site-layout-and-motion.md`: layout report, motion plan, and delivery checks.
 - `docs/vision-and-experience.md`: research, audience, proposed formats, pricing method, and pilot plan.
 
 The inline JSON-LD hash in the Content-Security-Policy must be regenerated when its content changes. Old visual directions remain available in Git history.
