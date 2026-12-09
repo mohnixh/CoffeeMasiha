@@ -1,6 +1,6 @@
 # CoffeeMasiha
 
-Mohnish's personal coffee dream, presented as a responsive editorial website. This is an imagined space, not an operating cafe or a launch announcement.
+A conceptual coffee brewery and learning space by Mohnish. The website explores black coffee through provenance, science, craftsmanship, and sensory participation. No venue, sessions, or opening date have been announced.
 
 ## Development
 
@@ -13,44 +13,29 @@ npm run build
 npm run lint
 ```
 
+`npm run build` type-checks, builds the client, and prerenders the homepage. React hydrates the HTML for interactive tools. Use Vite development or preview rather than opening `index.html` as a local file. Production uses Vercel; settings and security headers are in `vercel.json`.
+
 ## Experience
 
-- Lenis smooth wheel and anchor scrolling, with native touch scrolling.
-- A pinned opening that recedes from a full-screen photograph into a rotated frame, counter-moving oversized typography, three gently crossfading photographic ritual chapters, cup parallax, and an expanding daydream image. Lenis and the progress-driven visuals run in one shared animation frame. A small pointer glow follows fine-pointer devices and is disabled for touch and reduced motion.
-- Sixteen coffee ideas: ten warm and six iced, all without milk, added sugar, or sweeteners. Each opens a keyboard-accessible native dialog with ingredients, equipment, four steps, check-off progress, and optional pauseable bloom/steep timers.
-- Reduced-motion preferences disable smooth scrolling and present all ritual chapters as a normal vertical story. Preferences can change while the page is open.
-- A compact, aligned coffee shelf with contained product photography, restrained hover motion, ten coffees, tasting-note search, brew-method and roaster filters, and verified 250 g prices where available. Purchases happen on the roasters’ own sites.
-- Email and Instagram invitations; no prices, location, opening hours, or signup promises.
-- A three-choice coffee finder offers two or three curated matches with preparation times and equipment context. Overnight brews are excluded from quick suggestions.
-- The selected photograph transitions between its card and brewing guide using the browser View Transitions API when supported. Reduced-motion and older browsers open directly; keyboard focus returns to the originating button.
-- A copper thread links the opening and illustrated dream with the ritual progress track. Brewing guides include a filling-cup progress illustration and circular timers.
-- A scrolling coffee showcase moves through espresso, pour-over, and cold brew with coordinated photography, copper details, and subtle palette shifts. Its selectors use the shared Lenis controller and its ritual buttons open the existing brewing guides. Reduced-motion and short viewports show all three moments in a normal vertical layout.
+- Original mineral-green and warm-grey visual identity with supplied process photography.
+- Three proposed experience formats with learning outcomes and email enquiries. No bookings, payments, or fabricated availability.
+- Interactive filter-brew ratio study, three sensory observation prompts, and a downloadable plain-text notebook. Notes stay in component memory until reload or navigation; no database or analytics collection.
+- Field-notes drawers retain sixteen preparations, the coffee finder, accessible native brewing dialogs, step tracking, and pauseable timers.
+- Independent bean and roaster library with search and filters. Reference prices retain their explicit review date; purchases happen with the roaster.
+- Lenis wheel and anchor scrolling, native touch scrolling, reduced-motion support, and working deep links into collapsed reference drawers.
 
 ## Source
 
-Espresso is the final design, with warm parchment, chocolate and copper details. The illustrated dream section keeps the original copy. Earlier colour studies and the green layout are preserved in Git at commit `007923d`; they are no longer shipped in the website.
+- `src/components/StudyHome.tsx`: philosophy, experiences, space, reference drawers, and contact.
+- `src/components/BrewLab.tsx`: ratio calculation, sensory prompts, and note export.
+- `src/study.css`: identity, page layouts, and responsive adaptations.
+- `src/useScrollExperience.ts`: scroll lifecycle, anchor navigation, and dialog scroll locking.
+- `src/components/MenuSection.tsx`, `BrewGuide.tsx`, `BrewTimer.tsx`, `CoffeeFinder.tsx`: retained preparation tools.
+- `src/components/CoffeeShelf.tsx`, `src/data/shelf.ts`: independent roaster reference.
+- `src/data/content.ts`, `src/data/finder.ts`: recipes, source links, and curated suggestions.
+- `src/styles.css`, `discovery.css`, `shelf.css`: reference-library and guide styles.
+- `public/study/`: compressed user-supplied concept reference photographs, not photographs of an operating CoffeeMasiha venue.
+- `public/coffee/`: AI-generated recipe illustrations, labelled in the library.
+- `docs/vision-and-experience.md`: research, audience, proposed formats, pricing method, and pilot plan.
 
-- `src/espresso.css`: final palette and illustrated dream layout.
-- `src/components/Intro.tsx`: the dream section and its original copy.
-- `src/useScrollExperience.ts`: Lenis lifecycle and shared scroll effects.
-- `src/BrewScrollScene.tsx`: the photographic ritual sequence.
-- `src/components/CoffeeShowcase.tsx`, `src/showcase.css`: the three-coffee scrolling showcase.
-- `src/data/content.ts`: warm and iced collection, recipes and brewing references.
-- `src/components/BrewGuide.tsx`: native dialog, focus return and scroll lock.
-- `src/components/BrewTimer.tsx`: optional wall-clock countdown with pause/resume/reset.
-- `src/components/CoffeeFinder.tsx`, `src/data/finder.ts`: preferences and curated suggestions.
-- `src/useCoffeeGuide.ts`: shared photo transition and guide selection.
-- `src/discovery.css`: finder, transition, copper thread, and brewing companion styles.
-- `src/components/CursorGlow.tsx`: pointer glow with event cleanup.
-- `src/components/`: page sections.
-- `src/styles.css`: responsive layouts and UI components.
-- `src/motion.css`: scroll choreography and responsive/reduced-motion fallbacks.
-- `public/coffee/`: 16 individual AI-generated editorial coffee photographs.
-- `public/dream-interior.jpg`, `public/ritual-water.jpg`: distinct generated story photographs.
-- `public/hero-coffee-v2.jpg`, `public/ritual-bloom-v2.jpg`: the matching replacement hero and brewing imagery.
-- `docs/image-prompts.json`: generation method and exact prompt set.
-- Original full-resolution generated images are retained outside the project; the site uses optimized JPEG assets.
-
-Lenis integration follows https://github.com/darkroomengineering/lenis. Motion direction was informed by the user-provided https://landonorris.com/ reference; code and coffee assets are original to this project.
-
-`npm run build` type-checks and creates `dist/`. The build also renders the homepage into the HTML so its content is readable before JavaScript loads; React hydrates that markup for the interactive finder, guides, and shelf. Vercel deployment settings are in `vercel.json`. Use `npm run dev` or `npm run preview` to open the site locally; opening `index.html` as a `file://` URL does not run Vite.
+The inline JSON-LD hash in the Content-Security-Policy must be regenerated when its content changes. Old visual directions remain available in Git history.

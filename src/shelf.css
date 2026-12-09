@@ -59,7 +59,7 @@
 .shelf-opening h2 { font-size: clamp(58px,6.8vw,106px); }
 .shelf-opening-copy > p:not(.eyebrow) { max-width: 430px; margin-top: 28px; color: var(--muted); font-size: 14px; }
 .shelf-opening-image { position: relative; margin: 0; overflow: hidden; border-radius: 48% 48% 4px 4px; aspect-ratio: 1.06; }
-.shelf-opening-image img { height: 115%; transform: translateY(calc(var(--travel, .5) * -10%)); will-change: transform; }
+.shelf-opening-image img { height: 100%; }
 .shelf-opening-image figcaption { position: absolute; bottom: 24px; left: 24px; right: 24px; color: var(--light); font-size: 10px; letter-spacing: .12em; text-align: center; text-shadow: 0 1px 8px #000; }
 .shelf-browser { scroll-margin-top: 20px; }
 .shelf-view-controls { display: grid; grid-template-columns: repeat(3,1fr); padding: 0 5vw; border-bottom: 1px solid var(--line); background: var(--paper); position: sticky; top: 0; z-index: 6; }

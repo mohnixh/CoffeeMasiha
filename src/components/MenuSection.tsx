@@ -10,15 +10,15 @@ export function MenuSection() {
   const collection = coffeeCollection[temperature];
   return (
     <section className="cups section-shell" id="cups" aria-labelledby="cups-title">
-      <div className="section-kicker"><span className="eyebrow">03 / The cups</span><span className="small-note">Sixteen possibilities. Zero milk. Zero sugar.</span></div>
-      <div className="cups-heading" data-reveal><h2 id="cups-title">One love.<br /><em>So many ways to brew.</em></h2><p>Find a cup that feels like you.<br />Then discover how to make it.</p></div>
+      <div className="section-kicker"><span className="eyebrow">Brewing reference</span><span className="small-note">Sixteen possibilities. Zero milk. Zero sugar.</span></div>
+      <div className="cups-heading"><h2 id="cups-title">One material.<br /><em>Many ways to explore.</em></h2><p>Choose a method. Measure your starting point.<br />Observe, then adjust.</p></div>
       <CoffeeFinder onChoose={open} />
       <div className="cup-controls"><div className="temperature-tabs" role="group" aria-label="Choose coffee temperature">
         <button type="button" aria-pressed={temperature === "warm"} aria-controls="coffee-collection" onClick={() => setTemperature("warm")}>Served warm <span>10</span></button>
         <button type="button" aria-pressed={temperature === "iced"} aria-controls="coffee-collection" onClick={() => setTemperature("iced")}>Over ice <span>06</span></button>
       </div><p className="collection-note"><span className="ui-arrow ui-arrow-up-right" aria-hidden="true" /> Every cup has a ritual. Click to explore.</p></div>
       <p className="sr-only" role="status">Showing {collection.length} {temperature} coffee ideas.</p>
-      <div className="cups-grid" id="coffee-collection">{collection.map((cup, i) => <article className="cup-card" key={cup.id} data-scroll data-reveal>
+      <div className="cups-grid" id="coffee-collection">{collection.map((cup, i) => <article className="cup-card" key={cup.id}>
         <div className="cup-photo"><img src={coffeeImage(cup)} alt={`${cup.name}, imagined for CoffeeMasiha`} loading="lazy" decoding="async" width="800" height="1200" /><span className="cup-number">{String(i + 1).padStart(2, "0")}</span><span className="cup-detail">{cup.detail}</span><span className="photo-open-icon" aria-hidden="true"><span className="ui-arrow ui-arrow-up-right" /></span></div>
         <p className="eyebrow cup-mood">{cup.mood}</p><h3 id={`cup-${cup.id}`}>{cup.name}</h3><p className="cup-note">{cup.note}</p>
         <div className="cup-footer"><span>{cup.family}</span><span>Discover the ritual <span className="ui-arrow ui-arrow-up-right" aria-hidden="true" /></span></div>

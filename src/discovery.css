@@ -52,20 +52,6 @@
 .timer-clock .timer-display { font-size: 10px; }
 .brew-timer { padding: 5px 12px 5px 5px; border-radius: 30px; }
 
-/* One copper gesture continues through the opening, drawing, and ritual track. */
-.copper-thread { position: absolute; left: .7vw; top: 0; bottom: 0; width: 2.3vw; pointer-events: none; z-index: 3; }
-.copper-thread svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.copper-thread path { stroke: var(--highlight); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.thread-track { opacity: .15; }
-.thread-ink { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--thread,0)); opacity: .65; }
-.copper-thread-opening { top: 110px; opacity: var(--recede); }
-.copper-thread-dream path { stroke: var(--accent); }
-.dream-drawing .sketch-dimension { stroke-dasharray: 700; stroke-dashoffset: calc(700 - var(--thread,0) * 700); }
-.chapter-track { position: relative; }
-.chapter-track::before { content: ""; position: absolute; right: calc(100% + 22px); top: 50%; width: 8vw; height: 1px; background: var(--highlight); opacity: .4; }
-.chapter-track i::after { background: var(--highlight); }
-.footer-invitation { font: 30px/1.25 var(--font-display); margin-bottom: 65px; color: var(--highlight); }
-
 @media (max-width: 1000px) {
   .coffee-finder { padding: 26px; }
   .finder-questions { gap: 14px; }
@@ -88,16 +74,9 @@
   .finder-result h4 { font-size: 27px; }
   .finder-status { font-size: 8px; }
   .finder-result button { min-height: 44px; }
-  .copper-thread { left: 1vw; width: 2.3vw; }
-  .copper-thread-opening { top: 165px; }
-  .chapter-track::before { display: none; }
-  .footer-invitation { font-size: 27px; max-width: 270px; margin-bottom: 50px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .finder-results, .brew-content { animation: none; }
-  .thread-ink { stroke-dashoffset: 0; }
-  .copper-thread-opening { display: none; }
-  .dream-drawing .sketch-dimension { stroke-dashoffset: 0; }
   .companion-cup > span, .timer-ring { transition: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; }
 }

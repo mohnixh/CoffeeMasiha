@@ -41,7 +41,7 @@ export function BrewGuide({ coffee, returnFocus, onClose }: { coffee: Coffee; re
   }}>
     <div className="brew-dialog-scroll" data-lenis-prevent>
       <button autoFocus type="button" className="brew-close" aria-label="Close brewing guide" onClick={onClose}><span className="close-mark" aria-hidden="true" /></button>
-      <div className="brew-cover"><img src={coffeeImage(coffee)} alt={`${coffee.name}, an imagined CoffeeMasiha preparation`} /><div className="brew-cover-copy"><span className="eyebrow">The CoffeeMasiha brew journal</span><span className="brew-cover-mark">A little care.<br /><em>A lovely cup.</em></span><span className="eyebrow">Coffee. Water. Nothing to hide.</span></div></div>
+      <div className="brew-cover"><img src={coffeeImage(coffee)} alt={`${coffee.name}, an imagined CoffeeMasiha preparation`} /><div className="brew-cover-copy"><span className="eyebrow">The CoffeeMasiha brew journal</span><span className="brew-cover-mark">Measure.<br /><em>Observe. Refine.</em></span><span className="eyebrow">Coffee. Water. Nothing to hide.</span></div></div>
       <div className="brew-content">
         <p className="eyebrow">{coffee.temperature === "warm" ? "Served warm" : "Over ice"} / {coffee.family}</p>
         <h2 id="brew-title">{coffee.name}</h2><p className="brew-intro">{coffee.note}</p>
@@ -61,6 +61,6 @@ export function BrewGuide({ coffee, returnFocus, onClose }: { coffee: Coffee; re
         <BrewShelf coffee={coffee} onExplore={onClose} />
         <button type="button" className="back-collection" onClick={onClose}><span className="ui-arrow ui-arrow-left" aria-hidden="true" /> Back to the collection</button>
       </div>
-    </div><div className="cursor-glow" aria-hidden="true" />
+    </div>
   </dialog>;
 }
