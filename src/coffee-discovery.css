@@ -34,7 +34,7 @@
 .coffee-result-status { display:flex; align-items:center; justify-content:space-between; gap:15px; padding-block:22px; min-height:75px; font-size:13px; color:var(--muted); }
 .coffee-result-status button { background:none; color:var(--accent); border:0; border-bottom:1px solid currentColor; padding:8px 0; cursor:pointer; }
 .coffee-discovery .cups-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:40px 25px; }
-.coffee-discovery .cup-card { border-bottom:1px solid var(--line); padding-bottom:20px; display:flex; flex-direction:column; animation:coffee-arrive .65s cubic-bezier(.22,1,.36,1) backwards; }
+.coffee-discovery .cup-card { border-bottom:1px solid var(--line); padding-bottom:20px; display:flex; flex-direction:column; }
 .coffee-discovery .cup-photo { aspect-ratio:1.2; max-height:320px; border-radius:2px; }
 .coffee-discovery .cup-photo img { object-position:center 62%; transition:scale .9s cubic-bezier(.22,1,.36,1); }
 .coffee-discovery .cup-card:hover .cup-photo img { scale:1.045; }
@@ -51,14 +51,13 @@
 #coffee-finder { margin-top:55px; }.coffee-discovery .coffee-finder { margin-bottom:0; background:#e5d0af80; padding:32px; }.coffee-discovery .finder-intro h3 { font-size:42px; }
 .tasting-studies { background:var(--dark); color:var(--light); --muted:#d4c2ab; --accent:var(--highlight); --line:#f5dfbf30; }
 .tasting-tabs { display:flex; border-block:1px solid var(--line); margin-bottom:40px; }.tasting-tabs button { flex:1; border:0; border-bottom:2px solid transparent; padding:22px 15px; text-align:left; color:var(--muted); background:transparent; cursor:pointer; font-size:15px; transition:background .35s,color .35s,border-color .35s; }.tasting-tabs button span { font:10px ui-monospace,monospace; margin-right:18px; opacity:.7; }.tasting-tabs button[aria-pressed=true] { background:#d8ad7714; color:var(--highlight); border-bottom-color:var(--highlight); }
-.tasting-panel { display:grid; grid-template-columns:1.05fr 1fr; gap:7vw; align-items:center; }.tasting-cups { display:grid; grid-template-columns:1fr 1fr; gap:20px; animation:coffee-arrive .65s ease both; }.tasting-cups article:nth-child(2) { margin-top:55px; }
+.tasting-panel { display:grid; grid-template-columns:1.05fr 1fr; gap:7vw; align-items:center; }.tasting-cups { display:grid; grid-template-columns:1fr 1fr; gap:20px; }.tasting-cups article:nth-child(2) { margin-top:55px; }
 .tasting-photo { height:300px; position:relative; overflow:hidden; border-radius:2px; }.tasting-photo img { object-position:center 62%; }.tasting-photo>span { position:absolute; top:15px; left:15px; width:30px; height:30px; border:1px solid #fff2de70; color:var(--light); background:#2b1c1450; display:grid; place-items:center; font:12px ui-monospace,monospace; border-radius:50%; }
 .tasting-cups h3 { font-size:28px; line-height:1.15; margin:20px 0 5px; }.tasting-cups .study-text-link { display:flex; gap:25px; align-items:center; font-size:13px; color:var(--highlight); }
 .tasting-instructions h3 { font:500 40px/1.1 var(--font-display); margin:18px 0; }.tasting-instructions>p:not(.study-label) { font-size:16px; line-height:1.85; color:var(--muted); }.tasting-instructions ol { list-style:decimal; padding-left:22px; margin:24px 0; }.tasting-instructions li { font-size:15px; line-height:1.8; margin:12px 0; padding-left:8px; }.tasting-instructions li::marker { color:var(--highlight); font:11px ui-monospace,monospace; }.tasting-instructions .tasting-note { font-size:12px!important; border-top:1px solid var(--line); padding-top:18px; }.tasting-instructions>a { color:var(--highlight); margin-top:15px; }.tasting-instructions .ui-arrow { margin-left:16px; }
 .tasting-studies .brew-dialog { --muted:#705a48; --accent:#8b512e; --line:#543b292e; color:var(--ink); }
 .tasting-studies+.study-lab { border-top:1px solid #f5dfbf30; }
 .reference-return { display:flex; justify-content:space-between; align-items:center; gap:20px; padding:25px 0; border-top:1px solid var(--line); }.reference-return>span:first-child { font:500 30px/1.2 var(--font-display); }.reference-return small { font-size:12px; color:var(--muted); margin-left:auto; }
-@keyframes coffee-arrive { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:none; } }
 @media(max-width:1050px) { .spotlight-copy { padding:30px; }.spotlight-facts { grid-template-columns:1fr; gap:16px; }.spotlight-photo { min-height:640px; }.tasting-panel { gap:35px; }.tasting-photo { height:250px; }.tasting-instructions h3 { font-size:34px; }.coffee-discovery .cups-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:700px) {
  .study-header nav { gap:8px; }.study-header nav a { font-size:11px; }

@@ -100,3 +100,16 @@
 .cup-note,.cup-mood,.cup-footer,.collection-note,.brew-intro,.brew-prep li,.brew-prep p,.brew-steps p,.brew-footnote,.brew-facts dt,.brew-method-heading>span { color:var(--muted); }
 .brew-content>.eyebrow,.brew-source,.brew-finished,.brew-timer button { color:var(--accent); }
 .brew-completion>i,.step-done .step-check { background:var(--accent); }
+
+/* Progressive enhancement: content stays visible without JavaScript or with reduced motion. */
+@media(prefers-reduced-motion:no-preference) {
+  [data-scroll-reveal=pending] { opacity:0; }
+  [data-scroll-reveal=pending]:focus-within { opacity:1; }
+}
+@media(prefers-reduced-motion:no-preference) and (pointer:fine) {
+  .spotlight-photo img,.experience-photo-stack img,.tasting-photo img {
+    translate:0 var(--image-drift,0px);
+    scale:var(--image-scale,1.06);
+  }
+  .study-hero-image img { transform:translate3d(0,var(--image-drift,0px),0) scale(1.12); }
+}
