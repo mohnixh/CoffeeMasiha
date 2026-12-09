@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Opening } from './Opening';
 import { CoffeeStory } from './CoffeeStory';
 import { TastingStudies } from './TastingStudies';
 import { BrewLab } from './BrewLab';
@@ -30,13 +31,9 @@ function Experiences() {
 
 export function StudyHome() {
   return <>
-    <header className="study-header" id="top"><a className="study-brand" href="#top" aria-label="CoffeeMasiha home">CoffeeMasiha<span>by Mohnish</span></a><nav aria-label="Main navigation"><a href="#dream">The idea</a><a href="#cups">Coffees</a><a href="#experiences">Experiences</a></nav><a className="study-header-contact" href="#connect">Let’s talk ↗</a></header>
+    <header className="study-header" id="top"><a className="study-brand" href="#top" aria-label="CoffeeMasiha home"><i className="bean-mark" aria-hidden="true" />CoffeeMasiha<span>by Mohnish</span></a><nav aria-label="Main navigation"><a href="#dream">The idea</a><a href="#cups">Coffees</a><a href="#experiences">Experiences</a></nav><a className="study-header-contact" href="#connect">Let’s talk ↗</a></header>
     <main>
-      <section className="study-hero study-shell" aria-labelledby="study-title">
-        <div className="study-hero-copy"><p className="study-label">Black coffee. Open curiosity.</p><h1 id="study-title"><span className="title-mask"><span>Beyond</span></span><span className="title-mask"><em>the cup.</em></span></h1><p className="study-hero-intro">A coffee brewery concept exploring<br />the science, craft, and senses of coffee.</p><div className="hero-actions"><a className="study-button" href="#dream">Discover the idea</a></div><p className="hero-signature">Coffee + water.<br /><span>So much to discover.</span></p></div>
-        <figure className="study-hero-image"><img src="/study/brewing-bench.jpg" srcSet="/study/brewing-bench-small.jpg 640w, /study/brewing-bench.jpg 1120w" sizes="(max-width:700px) 88vw, 45vw" alt="Concept illustration of black coffee and precision brewing tools on a warm brewing bench" width="1120" height="1400" fetchPriority="high" /><span className="image-index" aria-hidden="true">CM / STUDY 01</span><figcaption><span>Tools of attention</span><span>AI concept image</span></figcaption></figure>
-        <div className="study-hero-bottom"><a className="scroll-invitation" href="#dream"><span className="scroll-line" aria-hidden="true" />Scroll to discover</a><span>Origin. Craft. Perception.</span></div>
-      </section>
+      <Opening />
       <CoffeeStory />
       <MenuSection />
       <Experiences />

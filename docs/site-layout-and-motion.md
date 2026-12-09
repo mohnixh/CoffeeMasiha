@@ -1,6 +1,6 @@
 # CoffeeMasiha — layout and motion report
 
-9 December 2026 · implemented direction
+9 December 2026 · implemented direction, with restored opening
 
 ## Diagnosis
 
@@ -26,7 +26,7 @@ Navigation: Idea, Coffees, Experiences. Target around 400–550 visible words on
 
 Use the existing pinned Lenis version and its single manual animation clock. Lenis supplies smooth scrolling; scroll-position calculations drive the visible scene. Do not add a second scroll engine or arbitrary automatic slideshow.
 
-- Hero: masked headline entrance and restrained image depth.
+- Hero: restored bean-mark identity and a dark, full-screen coffee photograph. Masked serif headline entrance; a short scroll sequence recedes and gently rotates the photograph to reveal moving copper lettering. The new concept remains in concise supporting copy.
 - Main story: one bounded sticky scene on roomy desktops. As visitors scroll, three photographs crossfade and move, their short captions advance, and a progress rule fills. Movement reverses naturally when scrolling back. No forced snapping or blocked wheel events. A skip link bypasses the scene.
 - Small/short screens and reduced motion: three readable chapters in normal document flow. Mobile retains short entrance reveals when motion is permitted.
 - Coffee cards: staggered entrance only when they reach the viewport; opening the full library registers the newly visible content.
@@ -37,7 +37,7 @@ Implementation reference: [Lenis documentation](https://github.com/darkroomengin
 
 ## Image and copy rules
 
-Reuse the warm brewing-bench concept image and supplied process photographs. The images already express tools, participation, and craft; more generated assets would add weight rather than clarity. Keep compact provenance/illustration captions. Avoid fabricated venue, dates, prices, or booking claims. Enquiries remain email conversations. Brand and operational research stays in the internal vision document.
+Reuse the earlier dark coffee concept image and supplied process photographs. The images already express tools, participation, and craft; more generated assets would add weight rather than clarity. Keep compact provenance/illustration captions. Avoid fabricated venue, dates, prices, or booking claims. Enquiries remain email conversations. Brand and operational research stays in the internal vision document.
 
 ## Execution and acceptance
 
@@ -48,7 +48,7 @@ Reuse the warm brewing-bench concept image and supplied process photographs. The
 5. Build and lint; verify rendered links and copy. Inspect desktop, mobile, reduced-motion, and no-JavaScript layouts. Test story progression/reversal, coffee filtering, recipe dialogs, notebook access, and bean links.
 6. Publish to main, verify production, and record measured outcomes below.
 
-## Delivery evidence
+## Delivery evidence — initial simplification
 
 - Default rendered reading path at 1440 × 1000: **1,430 → 406 words**, approximately **72% less reading**. Count uses the page root’s rendered inner text with drawers closed; it includes all three story captions, navigation, and labels.
 - Desktop document height: **11,233 → 6,364 pixels**, approximately **43% shorter**, including the new scroll scene.
@@ -64,3 +64,11 @@ Reuse the warm brewing-bench concept image and supplied process photographs. The
 - Real wheel input verified Lenis interpolation across 75 scroll samples and advanced the visible story, with no captured runtime errors.
 - Release gate: verify the deployed asset hash, story activation, closed library, and runtime/CSP health on production. The delivery message records that final result.
 - No venue, price, availability, or purchasing capability has been invented.
+
+## Opening refinement
+
+The founder preferred the earlier navbar, palette, and opening movement. Restored the original coffee-bean mark with an inline byline, the espresso-and-copper first screen, and the original coffee photograph. The headline is now “A slower cup. A closer look.” The supporting sentence retains science, craft, and sensory exploration.
+
+The photo recedes and rotates as copper lettering moves behind it, driven by the same Lenis clock as the following story. The opening adds only a short 55vh scroll interval on sufficiently tall screens. Short screens and reduced motion use a readable static photograph. Hidden introductory controls are removed from keyboard navigation during the receding phase and restored on reverse scroll. The fixed navbar changes to parchment after the opening so the rest of the page remains readable.
+
+The five-part page, optional detailed tools, and Origin → Brew → Taste story remain. The previous split-hero component styles and its unused image exports were removed. The measurements above document the initial simplification, before this visual refinement.

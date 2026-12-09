@@ -7,6 +7,7 @@ import "./shelf.css";
 import "./study.css";
 import "./study-motion.css";
 import "./coffee-discovery.css";
+import "./opening.css";
 
 const root = document.getElementById("root")!;
 const app = <StrictMode><App /></StrictMode>;

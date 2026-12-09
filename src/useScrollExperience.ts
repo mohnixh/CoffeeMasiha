@@ -11,7 +11,12 @@ export function useScrollExperience() {
     const touch = window.matchMedia('(pointer: coarse)');
     const progress = document.querySelector<HTMLElement>('.reading-progress');
     const header = document.querySelector<HTMLElement>('.study-header');
-    const imageSelector = '.study-hero-image, .experience-photo-stack, .tasting-photo';
+    const imageSelector = '.experience-photo-stack, .tasting-photo';
+    const opening = document.querySelector<HTMLElement>('.opening-scroll')!;
+    const openingStage = opening.querySelector<HTMLElement>('.opening-stage')!;
+    const openingCopy = opening.querySelector<HTMLElement>('.opening-copy')!;
+    const openingRoom = window.matchMedia('(min-height:700px)');
+    let openingEnhanced = false;
     const story = document.querySelector<HTMLElement>('.coffee-story')!;
     const storyStage = story.querySelector<HTMLElement>('.story-stage')!;
     const chapters = [...story.querySelectorAll<HTMLElement>('.story-chapter')];
@@ -30,6 +35,16 @@ export function useScrollExperience() {
     let headerHeight = 0;
     let activeSection = -1;
 
+    const configureOpening = () => {
+      openingEnhanced = openingRoom.matches && !preference.matches;
+      opening.dataset.enhanced = String(openingEnhanced);
+      if (!openingEnhanced) {
+        opening.removeAttribute('style');
+        openingCopy.inert = false;
+        openingCopy.removeAttribute('aria-hidden');
+      }
+    };
+    configureOpening();
     const configureStory = () => {
       enhanced = roomy.matches && !preference.matches;
       story.dataset.enhanced = String(enhanced);
@@ -49,6 +64,20 @@ export function useScrollExperience() {
     const update = () => {
       const height = window.innerHeight;
       const total = document.documentElement.scrollHeight - height;
+      const openingBounds = opening.getBoundingClientRect();
+      header?.classList.toggle('is-past-opening', openingBounds.bottom <= headerHeight + 1);
+      if (openingEnhanced) {
+        const p = Math.max(0, Math.min(1, -openingBounds.top / Math.max(1, openingBounds.height - openingStage.offsetHeight)));
+        const recede = p * p * (3 - 2 * p);
+        const copy = Math.max(0, 1 - p * 2.2);
+        opening.style.setProperty('--opening-progress', p.toFixed(4));
+        opening.style.setProperty('--opening-recede', recede.toFixed(4));
+        opening.style.setProperty('--opening-copy', copy.toFixed(4));
+        opening.style.setProperty('--opening-echo', String(Math.max(0, Math.min(1, (p - .6) * 3))));
+        openingCopy.inert = copy < .05;
+        if (copy < .05) openingCopy.setAttribute('aria-hidden', 'true');
+        else openingCopy.removeAttribute('aria-hidden');
+      }
       if (enhanced) {
         const rect = story.getBoundingClientRect();
         const travel = Math.max(1, rect.height - storyStage.offsetHeight);
@@ -114,6 +143,7 @@ export function useScrollExperience() {
     const configure = () => {
       lenis?.destroy();
       configureStory();
+      configureOpening();
       animations.forEach(animation => animation.cancel());
       animations.clear();
       if (preference.matches) revealTargets.forEach(element => delete element.dataset.scrollReveal);
@@ -125,7 +155,7 @@ export function useScrollExperience() {
     const revealSelector = [
       '.coffee-introduction > *', '.coffee-filter-bar', '.cups-grid > .cup-card', '.coffee-finder',
       '.tasting-heading > *', '.tasting-tabs', '.tasting-cups > article', '.tasting-instructions',
-      '.title-mask > *', '.study-hero-intro', '.hero-actions', '.hero-signature', '.study-hero-image',
+      '.title-mask > *', '.opening-copy > .study-label', '.opening-bottom',
       '.study-section-head', '.experience-heading > *', '.experience-menu', '.experience-photo-stack',
       '.lab-heading > *', '.lab-bench', '.resource-heading', '.reference-drawer',
       '.footer-inquiry > *', '.study-endmark', '.coffee-story:not([data-enhanced=true]) .story-chapter',
@@ -145,7 +175,7 @@ export function useScrollExperience() {
         delete element.dataset.scrollReveal;
         if (preference.matches || element.contains(document.activeElement)) return;
         const title = element.parentElement?.classList.contains('title-mask');
-        const photograph = element.matches('.study-hero-image, .experience-photo-stack');
+        const photograph = element.matches('.experience-photo-stack');
         const card = element.matches('.cup-card, .tasting-cups > article');
         const siblings = [...element.parentElement!.children];
         // Stagger within a visual row, rather than delaying an entire long collection.
@@ -209,6 +239,7 @@ export function useScrollExperience() {
     document.addEventListener('focusin', showFocused);
 
     const measure = () => {
+      if (openingEnhanced !== (openingRoom.matches && !preference.matches)) configureOpening();
       const nextEnhanced = roomy.matches && !preference.matches;
       if (enhanced !== nextEnhanced) {
         chapters.forEach(chapter => runningReveals.get(chapter)?.cancel());
@@ -295,6 +326,11 @@ export function useScrollExperience() {
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', measure);
       document.removeEventListener('toggle', measure, true);
+      delete opening.dataset.enhanced;
+      opening.removeAttribute('style');
+      openingCopy.inert = false;
+      openingCopy.removeAttribute('aria-hidden');
+      header?.classList.remove('is-past-opening');
       delete story.dataset.enhanced;
       chapters.forEach(chapter => { chapter.removeAttribute('aria-hidden'); chapter.removeAttribute('style'); });
       tracks.forEach(track => track.style.removeProperty('--chapter-fill'));

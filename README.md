@@ -17,7 +17,7 @@ npm run lint
 
 ## Experience
 
-- Warm parchment, espresso, and copper visual identity with supplied process photography and a labelled concept hero.
+- Warm parchment, espresso, and copper visual identity with supplied process photography and the restored dark coffee opening.
 - Three proposed experience formats with learning outcomes and email enquiries. No bookings, payments, or fabricated availability.
 - Interactive filter-brew ratio study, three sensory observation prompts, and a downloadable plain-text notebook. Notes stay in component memory until reload or navigation; no database or analytics collection.
 - Three starting coffees lead to a closed, searchable library of all sixteen preparations. Native brewing dialogs retain step tracking and pauseable timers.
@@ -28,6 +28,7 @@ npm run lint
 
 ## Source
 
+- `src/components/Opening.tsx`, `src/opening.css`: original bean-mark identity, dark coffee hero, and scroll-linked receding photograph.
 - `src/components/StudyHome.tsx`: concise introduction, experiences, optional reference drawers, and contact.
 - `src/components/BrewLab.tsx`: ratio calculation, sensory prompts, and note export.
 - `src/study.css`, `src/study-motion.css`: warm identity, responsive layouts, and motion details.
@@ -38,7 +39,8 @@ npm run lint
 - `src/components/CoffeeShelf.tsx`, `src/data/shelf.ts`: independent roaster reference.
 - `src/data/content.ts`, `src/data/finder.ts`: recipes, source links, and curated suggestions.
 - `src/styles.css`, `discovery.css`, `shelf.css`: reference-library and guide styles.
-- `public/study/`: compressed user-supplied references plus a labelled AI-created brewing-bench hero in two responsive sizes; none depict an operating CoffeeMasiha venue.
+- `public/study/`: compressed user-supplied process references; none depict an operating CoffeeMasiha venue.
+- `public/hero-coffee-v2*.jpg`: restored AI-created coffee hero in two responsive sizes.
 - `public/coffee/`: AI-generated recipe illustrations, labelled in the library.
 - `docs/site-layout-and-motion.md`: layout report, motion plan, and delivery checks.
 - `docs/vision-and-experience.md`: research, audience, proposed formats, pricing method, and pilot plan.
