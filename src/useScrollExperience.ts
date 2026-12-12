@@ -11,7 +11,11 @@ export function useScrollExperience() {
     const touch = window.matchMedia('(pointer: coarse)');
     const progress = document.querySelector<HTMLElement>('.reading-progress');
     const header = document.querySelector<HTMLElement>('.study-header');
-    const imageSelector = '.experience-photo-stack, .tasting-photo';
+    const imageSelector = '.experience-photo-stack, .tasting-photo, .selection-photo';
+    const table = document.querySelector<HTMLElement>('.table-dream')!;
+    const tableStage = table.querySelector<HTMLElement>('.table-stage')!;
+    const tableRoom = window.matchMedia('(min-height:700px)');
+    let tableEnhanced = false;
     const journey = document.querySelector<HTMLElement>('.coffee-journey')!;
     const journeyStage = journey.querySelector<HTMLElement>('.journey-stage')!;
     const chapters = [...journey.querySelectorAll<HTMLElement>('.journey-chapter')];
@@ -32,6 +36,12 @@ export function useScrollExperience() {
     let headerHeight = 0;
     let activeSection = -1;
 
+    const configureTable = () => {
+      tableEnhanced = tableRoom.matches && !preference.matches;
+      table.dataset.enhanced = String(tableEnhanced);
+      if (!tableEnhanced) table.removeAttribute('style');
+    };
+    configureTable();
     const configureJourney = () => {
       enhanced = roomy.matches && !preference.matches;
       journey.dataset.enhanced = String(enhanced);
@@ -83,6 +93,13 @@ export function useScrollExperience() {
         journey.style.setProperty('--scatter', (1 + Math.sin(clamp(phase) * Math.PI) * 2).toFixed(3));
         journey.style.setProperty('--fall', `${(clamp(phase) * 170).toFixed(2)}px`);
       }
+      if (tableEnhanced) {
+        const bounds = table.getBoundingClientRect();
+        const p = clamp((headerHeight - bounds.top) / Math.max(1, bounds.height - tableStage.offsetHeight));
+        table.style.setProperty('--table-frame', (3.2 * (1 - smooth(p / .55))).toFixed(4));
+        table.style.setProperty('--table-zoom', (1.03 + .16 * Math.sin(p * Math.PI)).toFixed(4));
+        table.style.setProperty('--table-copy-y', `${((1 - p) * 30).toFixed(2)}px`);
+      }
       const sectionBounds = sections.map(section => section.getBoundingClientRect());
       const imageList = [...images];
       const imageBounds = imageList.map(image => image.getBoundingClientRect());
@@ -129,6 +146,7 @@ export function useScrollExperience() {
     const configure = () => {
       lenis?.destroy();
       configureJourney();
+      configureTable();
       animations.forEach(animation => animation.cancel());
       animations.clear();
       if (preference.matches) revealTargets.forEach(element => delete element.dataset.scrollReveal);
@@ -140,7 +158,7 @@ export function useScrollExperience() {
     const revealSelector = [
       '.coffee-introduction > *', '.coffee-filter-bar', '.cups-grid > .cup-card', '.coffee-finder',
       '.tasting-heading > *', '.tasting-tabs', '.tasting-cups > article', '.tasting-instructions',
-      '.journey-manifest > *',
+      '.coffee-selection', '.coffee-selection-tabs',
       '.study-section-head', '.experience-heading > *', '.experience-menu', '.experience-photo-stack',
       '.lab-heading > *', '.lab-bench', '.resource-heading', '.reference-drawer',
       '.footer-inquiry > *', '.study-endmark', '.coffee-journey:not([data-enhanced=true]) .journey-chapter',
@@ -223,6 +241,7 @@ export function useScrollExperience() {
     document.addEventListener('focusin', showFocused);
 
     const measure = () => {
+      if (tableEnhanced !== (tableRoom.matches && !preference.matches)) configureTable();
       const nextEnhanced = roomy.matches && !preference.matches;
       if (enhanced !== nextEnhanced) {
         chapters.forEach(chapter => runningReveals.get(chapter)?.cancel());
@@ -320,6 +339,8 @@ export function useScrollExperience() {
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', measure);
       document.removeEventListener('toggle', measure, true);
+      delete table.dataset.enhanced;
+      table.removeAttribute('style');
       delete journey.dataset.enhanced;
       journey.removeAttribute('style');
       chapters.forEach(chapter => { chapter.inert = false; chapter.removeAttribute('aria-hidden'); chapter.removeAttribute('style'); });

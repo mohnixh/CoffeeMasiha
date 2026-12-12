@@ -20,7 +20,7 @@ npm run lint
 - Warm parchment, espresso, and copper visual identity with original sculptural coffee studies and supplied process photography.
 - Three proposed experience formats with learning outcomes and email enquiries. No bookings, payments, or fabricated availability.
 - Interactive filter-brew ratio study, three sensory observation prompts, and a downloadable plain-text notebook. Notes stay in component memory until reload or navigation; no database or analytics collection.
-- Three starting coffees lead to a closed, searchable library of all sixteen preparations. Native brewing dialogs retain step tracking and pauseable timers.
+- A three-choice coffee selector leads to brewing guides and a closed, searchable library of all sixteen preparations. Native brewing dialogs retain step tracking and pauseable timers.
 - Optional reference drawers hold three home tasting studies, the brew notebook, and independent bean recommendations.
 - The coffee finder and independent bean library offer further starting points.
 - Independent bean and roaster library with search and filters. Reference prices retain their explicit review date; purchases happen with the roaster.
@@ -29,7 +29,8 @@ npm run lint
 ## Source
 
 - `src/components/CoffeeJourney.tsx`, `src/journey.css`: bean-mark identity and three layered coffee studies, controlled by scroll or chapter buttons.
-- `src/components/StudyHome.tsx`: concise introduction, experiences, optional reference drawers, and contact.
+- `src/components/StudyHome.tsx`: connected coffee → optional learning → shared experience → imagined table → contact flow.
+- `src/components/TableDream.tsx`, `src/connected-story.css`: restored sunlit table, bounded scroll zoom, and matching editorial layouts.
 - `src/components/BrewLab.tsx`: ratio calculation, sensory prompts, and note export.
 - `src/study.css`, `src/study-motion.css`: warm identity, responsive layouts, and motion details.
 - `src/useScrollExperience.ts`: scroll lifecycle, anchor navigation, and dialog scroll locking.
@@ -38,6 +39,7 @@ npm run lint
 - `src/components/CoffeeShelf.tsx`, `src/data/shelf.ts`: independent roaster reference.
 - `src/data/content.ts`, `src/data/finder.ts`: recipes, source links, and curated suggestions.
 - `src/styles.css`, `discovery.css`, `shelf.css`: reference-library and guide styles.
+- `public/dream-interior.jpg`, `dream-interior-small.webp`: restored original AI-imagined room and responsive mobile version.
 - `public/study/`: compressed user-supplied process references; none depict an operating CoffeeMasiha venue.
 - `public/journey/`: original AI concept studies in two optimized WebP sizes.
 - `public/hero-coffee-v2.jpg`: the existing social preview image.

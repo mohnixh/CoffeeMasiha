@@ -1,5 +1,5 @@
 /* Warm materials and a short, image-led introduction. */
-:root { --paper:#efe0c8; --ink:#38251a; --dark:#2b1c14; --accent:#8b512e; --soft:#e6d3b6; --muted:#705a48; --light:#fff2de; --highlight:#d8ad77; --line:#543b292e; background:var(--paper); color:var(--ink); }
+:root { --paper:#f0e2cc; --ink:#38251a; --dark:#2b1c14; --accent:#895333; --soft:#e6d3b6; --muted:#705a48; --light:#fff2de; --highlight:#d8ad77; --line:#543b292e; background:var(--paper); color:var(--ink); }
 html { scroll-padding-top:calc(var(--header-height,0px) + 24px); scrollbar-gutter:stable; }
 body { font-family:var(--font-sans); } ::selection { background:var(--accent); color:var(--light); }
 :is(a,button,input,textarea,summary,select):focus-visible { outline:2px solid var(--accent); outline-offset:5px; }

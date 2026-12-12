@@ -1,9 +1,9 @@
 import type { CSSProperties } from 'react';
 
 const chapters = [
-  { id: 'bean', label: 'The bean', first: 'A small bean.', second: 'A whole world.', text: 'Black coffee. Open curiosity. A brewery concept exploring the science, craft, and senses of coffee.', note: 'Origin / character / possibility', link: '#cups', action: 'Find your cup' },
-  { id: 'brewer', label: 'The brew', first: 'Made slowly.', second: 'Understood deeply.', text: 'Coffee, water, a little attention. Change one measure. Discover a different cup.', note: 'Weigh / grind / pour', link: '#practice', action: 'Explore the brew notebook' },
-  { id: 'cup', label: 'The discovery', first: 'A closer taste.', second: 'A new perspective.', text: 'Notice the aroma. Compare the texture. Share what you find. The discovery is yours.', note: 'Taste / compare / share', link: '#experiences', action: 'Discover the experiences' },
+  { id: 'bean', label: 'The bean', first: 'A small bean.', second: 'A whole world.', text: 'From distant soil to a cup in your hands. Black coffee, explored through science, craft, and the senses.', note: 'Origin / character / possibility', link: '#cups', action: 'Find your cup' },
+  { id: 'brewer', label: 'The brew', first: 'Water, slowly.', second: 'Flavour, unfolding.', text: 'Water finds its way through the bean. A small change in the making, a new note in the cup.', note: 'Weigh / grind / pour', link: '#practice', action: 'Explore the brew notebook' },
+  { id: 'cup', label: 'The discovery', first: 'A closer taste.', second: 'A longer story.', text: 'Aroma, texture, a lingering note. Every cup leaves something to discover.', note: 'Taste / compare / share', link: '#experiences', action: 'Discover the experiences' },
 ];
 
 function CoffeeObject({ name, priority = false }: { name: string; priority?: boolean }) {
@@ -40,6 +40,5 @@ export function CoffeeJourney() {
         <div className="journey-footer"><span className="journey-scroll-hint">Scroll to discover <span aria-hidden="true">↓</span></span><nav className="journey-steps" aria-label="Coffee journey chapters">{chapters.map((chapter, index) => <button type="button" key={chapter.id} data-journey-step={index} aria-label={`View ${chapter.label.toLowerCase()}`}><small>0{index + 1}</small><span>{chapter.label}</span><i aria-hidden="true" /></button>)}</nav><a href="#cups" className="journey-skip">Explore coffees ↗</a></div>
       </div>
     </section>
-    <section className="journey-manifest" aria-label="The CoffeeMasiha idea"><p className="study-label">The CoffeeMasiha idea</p><p>Coffee is the beginning.<br /><em>Understanding is the experience.</em></p><span>Origin. Craft. Discovery.</span></section>
   </>;
 }

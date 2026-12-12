@@ -1,11 +1,11 @@
 /* A continuous, scroll-controlled still life. Static chapters are the fallback. */
-.study-header { position:fixed; inset:0 0 auto; z-index:30; padding:19px 5vw; background:#efe0c8ed; backdrop-filter:blur(16px); color:var(--ink); border-bottom:1px solid var(--line); }
+.study-header { position:fixed; inset:0 0 auto; z-index:30; padding:19px 5vw; background:color-mix(in srgb,var(--paper) 94%,transparent); backdrop-filter:blur(16px); color:var(--ink); border-bottom:1px solid var(--line); }
 .study-header .study-brand { display:flex; align-items:center; gap:12px; font-size:32px; }
 .study-header .study-brand span { display:block; font:9px var(--font-sans); letter-spacing:.06em; margin:13px 0 0 -4px; }
 .bean-mark { display:inline-block; flex-shrink:0; width:19px; height:29px; border:1px solid currentColor; border-radius:50%; transform:rotate(35deg); position:relative; }
 .bean-mark::after { content:''; position:absolute; inset:1px 7px; border-left:1px solid currentColor; border-radius:50%; }
 .coffee-journey { background:var(--paper); color:var(--ink); padding-top:var(--header-height,86px); }
-.journey-stage { padding:24px 5vw; position:relative; overflow:clip; background:radial-gradient(ellipse at 77% 45%,#fff2df 0,transparent 58%); }
+.journey-stage { padding:24px 5vw; position:relative; overflow:clip; background:radial-gradient(ellipse at 77% 45%,#fff5e5 0,transparent 58%); }
 .journey-topline { display:flex; justify-content:space-between; font:9px/1.6 ui-monospace,monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
 .journey-chapter { display:grid; grid-template-columns:1.05fr 1fr; align-items:center; gap:2vw; min-height:630px; padding:40px 0; }
 .journey-copy { position:relative; z-index:3; padding:0 0 20px 2vw; }
@@ -29,7 +29,6 @@
 .journey-scroll-hint,.journey-skip { font:9px/1.6 ui-monospace,monospace; text-transform:uppercase; letter-spacing:.07em; }.journey-scroll-hint { color:var(--muted); }.journey-scroll-hint>span { display:inline-block; margin-left:12px; }.journey-skip { min-height:44px; display:flex; align-items:center; }
 .journey-steps { display:none; gap:25px; }.journey-steps button { position:relative; display:flex; align-items:center; gap:12px; padding:12px 0; min-height:44px; min-width:130px; border:0; border-bottom:1px solid var(--line); background:transparent; cursor:pointer; color:var(--muted); font-size:11px; text-align:left; }.journey-steps button small { font:9px ui-monospace,monospace; color:var(--accent); }.journey-steps button i { position:absolute; left:0; right:0; bottom:-1px; height:2px; background:var(--accent); transform:scaleX(var(--chapter-fill,0)); transform-origin:left; }.journey-steps button[aria-current=step] { color:var(--ink); }
 .journey-particles { display:none; position:absolute; left:75%; top:40%; width:1px; height:1px; z-index:4; pointer-events:none; }.journey-particles i { position:absolute; width:var(--size); height:calc(var(--size) * 1.4); border-radius:35%; background:#61422a; transform:translate(calc(var(--x) * var(--scatter,1)),calc(var(--y) * var(--scatter,1) + var(--fall,0px))) rotate(var(--turn)); }
-.journey-manifest { background:var(--dark); color:var(--light); padding:45px 7vw; display:flex; justify-content:space-between; align-items:center; gap:35px; }.journey-manifest>.study-label { color:var(--highlight); font-size:9px; }.journey-manifest>p:nth-child(2) { font:500 clamp(25px,2.6vw,42px)/1.2 var(--font-display); }.journey-manifest em { color:var(--highlight); }.journey-manifest>span { font:9px ui-monospace,monospace; color:#d4c2ab; }
 /* Only JS opts in; every chapter stays readable without it or with reduced motion. */
 .coffee-journey[data-enhanced=true] { height:310svh; padding-top:0; }
 [data-enhanced=true] .journey-stage { position:sticky; top:var(--header-height,86px); height:calc(100svh - var(--header-height,86px)); display:grid; grid-template-rows:auto minmax(0,1fr) auto; gap:12px; }
@@ -58,7 +57,6 @@
  [data-enhanced=true] .journey-copy { align-self:start; }.journey-copy :is(h1,h2) br { display:block; }
  [data-enhanced=true] .journey-art { width:auto; height:100%; max-width:82vw; max-height:82vw; margin:0; align-self:center; }
  [data-enhanced=true] .journey-skip { display:none; }[data-enhanced=true] .journey-particles { left:50%; top:64%; }
- .journey-manifest { padding:35px 6vw; align-items:start; flex-direction:column; gap:18px; }.journey-manifest>p:nth-child(2) { font-size:29px; }.journey-manifest>span { display:none; }
 }
 @media(prefers-reduced-motion:reduce) { .journey-art { transform:none; }.journey-stream,.journey-steam { display:none; } }
 

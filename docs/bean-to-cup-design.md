@@ -13,8 +13,8 @@ CoffeeMasiha's adaptation keeps parchment, espresso, copper, the bean-mark wordm
 1. **The bean:** “A small bean. A whole world.” A macro bean floats inside fine orbital measurement lines. Scrolling rotates and reduces it as grounds descend.
 2. **The brew:** “Made slowly. Understood deeply.” The glass brewer assembles in two layers; a drawn stream follows the scroll. One sentence invites experimentation.
 3. **The discovery:** “A closer taste. A new perspective.” A ceramic cup rises into view; the stream gives way to fine steam lines. The invitation leads to proposed shared experiences.
-4. **The idea:** one brief espresso-coloured band: coffee is the beginning; understanding is the experience.
-5. **Coffee, participation, optional depth:** retain the three starting coffees, full 16-method library, recipes and timers, experience selectors, reference drawers, calculator and notebook, independent beans, and email enquiries.
+4. **Into practice:** the initial espresso-coloured statement band was removed in the connected-story refinement below.
+5. **Coffee, participation, optional depth:** retain the full 16-method library, recipes and timers, experience selectors, reference drawers, calculator and notebook, independent beans, and email enquiries; arrange them as described in the refinement below.
 
 The earlier separate opening and photographic story are replaced with one bounded sequence: 310svh on roomy desktops and 290svh on tall phones. Every chapter can be selected with a keyboard-accessible button; visitors can skip directly to coffees. Copy fades separately from the objects to avoid stacked headings. Motion reverses with scrolling. There is no autoplay, scroll snapping, wheel interception, or new animation dependency.
 
@@ -54,3 +54,16 @@ Recorded after implementation and browser checks below.
 - No missing rendered asset paths, duplicate IDs, or broken internal anchors. The existing JSON-LD CSP hash still matches. The excluded brand word is absent from the rendered page.
 - Browser testing required restoring focus emulation after navigation: background tabs intentionally suspend the animation clock. Rendering and chapter navigation passed with the tab active.
 - The original opening component, photographic story component, superseded stylesheet, and unused title-reveal branch were removed. Unrelated local files were not changed.
+
+
+## Connected-story refinement — 12 December 2026
+
+The founder approved the opening's visual language and asked for the rest to feel connected, including restoration of the earlier comfortable table scene. The opening's composition and motion are retained. Copy is lightly more poetic (water, slowly; flavour, unfolding) and parchment/copper tones are softened.
+
+The main reading path is now: bean-to-cup journey → choose a coffee → optional learning → shared experiences → imagined table → personal invitation. The abrupt dark statement band is removed. Coffee selection and shared experiences use matching serif headings, arched images, short descriptions, and warm cream surfaces. Reference tools sit immediately after the coffee section, in compact native drawers.
+
+Three starting coffees are selected through labelled buttons; their image, description, equipment, and recipe action update together. The full 16-method library remains available. The original `dream-interior.jpg` was recovered from commit `fc5f46e`, with an additional responsive 800 px WebP. It is clearly labelled as an imagined space. Table motion uses the existing Lenis clock: a framed image expands, zooms from 1.03 to 1.19 and back to 1.03, and reverses naturally on upward scroll. It adds 45vh of travel on desktop / 25vh on tall phones; short screens and reduced motion show a static room.
+
+No venue, opening date, booking, or other operational claim is added. The shared-pour reference photograph replaces the busy equipment photograph to lead naturally into the imagined shared table.
+
+Refinement verification: build, TypeScript, ESLint, and whitespace checks passed. Desktop and phone compositions inspected at 1440 × 960, 390 × 844, and 320 × 640 with no horizontal overflow. Table zoom measured 1.03 → 1.19 → 1.03 and returned correctly on reverse scroll. Reduced motion disables both pinned scenes and Lenis; no-JavaScript HTML retains the full readable story and table. Coffee selection updates image and guide together; Espresso opens with focus contained and background scrolling locked. All 16 preparations remain in the library. The notebook deep link opens its drawer, receives focus, and shows the unchanged 288 g starting calculation. Rendered assets, anchor targets, duplicate IDs, and JSON-LD CSP hash verified. Original table JPEG is 545,330 bytes; mobile WebP is 75,196 bytes. Final JS bundle is 296.25 KB (90.52 KB gzip); CSS is 74.54 KB (15.71 KB gzip).
