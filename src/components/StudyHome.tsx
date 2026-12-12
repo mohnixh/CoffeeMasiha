@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { Opening } from './Opening';
-import { CoffeeStory } from './CoffeeStory';
+import { CoffeeJourney } from './CoffeeJourney';
 import { TastingStudies } from './TastingStudies';
 import { BrewLab } from './BrewLab';
 import { MenuSection } from './MenuSection';
@@ -33,8 +32,7 @@ export function StudyHome() {
   return <>
     <header className="study-header" id="top"><a className="study-brand" href="#top" aria-label="CoffeeMasiha home"><i className="bean-mark" aria-hidden="true" />CoffeeMasiha<span>by Mohnish</span></a><nav aria-label="Main navigation"><a href="#dream">The idea</a><a href="#cups">Coffees</a><a href="#experiences">Experiences</a></nav><a className="study-header-contact" href="#connect">Let’s talk ↗</a></header>
     <main>
-      <Opening />
-      <CoffeeStory />
+      <CoffeeJourney />
       <MenuSection />
       <Experiences />
       <section className="study-resources study-shell" id="reference" aria-labelledby="resource-title"><div className="resource-heading"><p className="study-label">For the curious</p><h2 id="resource-title">Go a little deeper.</h2><p>Open a guide when you’re ready.</p></div>

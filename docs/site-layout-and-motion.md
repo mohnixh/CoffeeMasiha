@@ -1,6 +1,8 @@
 # CoffeeMasiha — layout and motion report
 
-9 December 2026 · implemented direction, with restored opening
+9 December 2026 · historical layout report
+
+The opening and photographic story were superseded on 12 December by the continuous bean-to-cup sequence. See [the current design report](bean-to-cup-design.md). The simplification principles and measurements below describe the earlier delivery.
 
 ## Diagnosis
 

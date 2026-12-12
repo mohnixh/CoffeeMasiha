@@ -12,16 +12,13 @@ export function useScrollExperience() {
     const progress = document.querySelector<HTMLElement>('.reading-progress');
     const header = document.querySelector<HTMLElement>('.study-header');
     const imageSelector = '.experience-photo-stack, .tasting-photo';
-    const opening = document.querySelector<HTMLElement>('.opening-scroll')!;
-    const openingStage = opening.querySelector<HTMLElement>('.opening-stage')!;
-    const openingCopy = opening.querySelector<HTMLElement>('.opening-copy')!;
-    const openingRoom = window.matchMedia('(min-height:700px)');
-    let openingEnhanced = false;
-    const story = document.querySelector<HTMLElement>('.coffee-story')!;
-    const storyStage = story.querySelector<HTMLElement>('.story-stage')!;
-    const chapters = [...story.querySelectorAll<HTMLElement>('.story-chapter')];
-    const tracks = [...story.querySelectorAll<HTMLElement>('.story-progress > span')];
-    const roomy = window.matchMedia('(min-width:900px) and (min-height:720px)');
+    const journey = document.querySelector<HTMLElement>('.coffee-journey')!;
+    const journeyStage = journey.querySelector<HTMLElement>('.journey-stage')!;
+    const chapters = [...journey.querySelectorAll<HTMLElement>('.journey-chapter')];
+    const tracks = [...journey.querySelectorAll<HTMLButtonElement>('[data-journey-step]')];
+    const roomy = window.matchMedia('(min-width:701px) and (min-height:650px), (max-width:700px) and (min-height:760px)');
+    const clamp = (n: number) => Math.max(0, Math.min(1, n));
+    const smooth = (n: number) => { const p = clamp(n); return p * p * (3 - 2 * p); };
     let enhanced = false;
     const images = new Set<HTMLElement>();
     const links = [...document.querySelectorAll<HTMLAnchorElement>('.study-header nav a')];
@@ -35,67 +32,56 @@ export function useScrollExperience() {
     let headerHeight = 0;
     let activeSection = -1;
 
-    const configureOpening = () => {
-      openingEnhanced = openingRoom.matches && !preference.matches;
-      opening.dataset.enhanced = String(openingEnhanced);
-      if (!openingEnhanced) {
-        opening.removeAttribute('style');
-        openingCopy.inert = false;
-        openingCopy.removeAttribute('aria-hidden');
-      }
-    };
-    configureOpening();
-    const configureStory = () => {
+    const configureJourney = () => {
       enhanced = roomy.matches && !preference.matches;
-      story.dataset.enhanced = String(enhanced);
+      journey.dataset.enhanced = String(enhanced);
+      journey.removeAttribute('style');
       chapters.forEach(chapter => {
+        chapter.removeAttribute('style');
+        chapter.inert = false;
+        chapter.removeAttribute('aria-hidden');
         if (enhanced) delete chapter.dataset.scrollReveal;
-        if (!enhanced) {
-          chapter.removeAttribute('aria-hidden');
-          chapter.style.removeProperty('--chapter-opacity');
-          chapter.style.removeProperty('--copy-opacity');
-          chapter.style.removeProperty('--chapter-shift');
-          chapter.style.removeProperty('--photo-shift');
-          chapter.style.removeProperty('--photo-zoom');
-        }
       });
+      tracks.forEach(track => { track.removeAttribute('aria-current'); track.removeAttribute('style'); });
     };
-    configureStory();
+    configureJourney();
     const update = () => {
       const height = window.innerHeight;
       const total = document.documentElement.scrollHeight - height;
-      const openingBounds = opening.getBoundingClientRect();
-      header?.classList.toggle('is-past-opening', openingBounds.bottom <= headerHeight + 1);
-      if (openingEnhanced) {
-        const p = Math.max(0, Math.min(1, -openingBounds.top / Math.max(1, openingBounds.height - openingStage.offsetHeight)));
-        const recede = p * p * (3 - 2 * p);
-        const copy = Math.max(0, 1 - p * 2.2);
-        opening.style.setProperty('--opening-progress', p.toFixed(4));
-        opening.style.setProperty('--opening-recede', recede.toFixed(4));
-        opening.style.setProperty('--opening-copy', copy.toFixed(4));
-        opening.style.setProperty('--opening-echo', String(Math.max(0, Math.min(1, (p - .6) * 3))));
-        openingCopy.inert = copy < .05;
-        if (copy < .05) openingCopy.setAttribute('aria-hidden', 'true');
-        else openingCopy.removeAttribute('aria-hidden');
-      }
       if (enhanced) {
-        const rect = story.getBoundingClientRect();
-        const travel = Math.max(1, rect.height - storyStage.offsetHeight);
-        const p = Math.max(0, Math.min(1, (headerHeight - rect.top) / travel));
-        const phase = Math.max(0, Math.min(2, p * 2.4 - .2));
+        const rect = journey.getBoundingClientRect();
+        const travel = Math.max(1, rect.height - journeyStage.offsetHeight);
+        const p = clamp((headerHeight - rect.top) / travel);
+        const phase = Math.max(0, Math.min(2, p * 2.5 - .25));
         const active = Math.round(phase);
         chapters.forEach((chapter, index) => {
-          const weight = Math.max(0, 1 - Math.abs(phase - index));
-          const opacity = weight * weight * (3 - 2 * weight);
-          chapter.style.setProperty('--chapter-opacity', opacity.toFixed(4));
-          // Photographs blend; copy fades out before the next heading appears.
-          chapter.style.setProperty('--copy-opacity', String(Math.max(0, Math.min(1, (weight - .5) * 6))));
-          chapter.style.setProperty('--chapter-shift', `${((index - phase) * 32).toFixed(2)}px`);
-          chapter.style.setProperty('--photo-shift', `${((index - phase) * 24).toFixed(2)}px`);
-          chapter.style.setProperty('--photo-zoom', (1.02 + (1 - weight) * .08).toFixed(4));
+          const distance = index - phase;
+          const weight = clamp(1 - Math.abs(distance));
+          const copy = smooth((weight - .5) / .14);
+          const art = index === 0 ? 1 - smooth((phase - .2) / .65) : index === 1 ? smooth((phase - .15) / .6) * (1 - smooth((phase - 1.15) / .45)) : smooth((phase - 1.25) / .4);
+          chapter.style.setProperty('--copy-opacity', copy.toFixed(4));
+          chapter.style.setProperty('--copy-y', `${(distance * 35).toFixed(2)}px`);
+          chapter.style.setProperty('--art-opacity', art.toFixed(4));
+          chapter.style.setProperty('--art-y', `${(index === 0 ? phase * 95 : index === 1 && phase > 1 ? -220 * smooth((phase - 1.05) / .65) : distance * 150).toFixed(2)}px`);
+          chapter.style.setProperty('--art-x', `${(index === 1 ? -85 * smooth((phase - 1.05) / .6) : 0).toFixed(2)}px`);
+          chapter.style.setProperty('--art-scale', (index === 0 ? 1 - clamp(phase) * .65 : .9 + weight * .1 - (index === 1 ? .25 * smooth((phase - 1.05) / .6) : 0)).toFixed(4));
+          chapter.style.setProperty('--art-rotate', `${(index === 0 ? phase * 50 : distance * -7).toFixed(2)}deg`);
+          chapter.style.setProperty('--orbit-turn', `${(phase * 30).toFixed(2)}deg`);
+          chapter.style.setProperty('--assembly', `${(-70 * (1 - smooth((phase - .2) / .65))).toFixed(2)}px`);
+          const stream = index === 1 ? smooth((phase - .65) / .25) * (1 - smooth((phase - 1.2) / .3)) : smooth((phase - 1.6) / .15) * (1 - smooth((phase - 1.9) / .1));
+          chapter.style.setProperty('--stream-opacity', stream.toFixed(4));
+          chapter.style.setProperty('--stream-clip', `${(100 * (1 - smooth((phase - (index === 1 ? .65 : 1.6)) / .2))).toFixed(2)}%`);
+          chapter.style.setProperty('--steam-opacity', smooth((phase - 1.8) / .2).toFixed(4));
+          chapter.style.setProperty('--steam-y', `${(-clamp(phase - 1.75) * 70).toFixed(2)}px`);
+          chapter.inert = index !== active || copy < .1;
           chapter.setAttribute('aria-hidden', String(index !== active));
-          tracks[index].style.setProperty('--chapter-fill', String(Math.max(0, Math.min(1, p * 3 - index))));
+          tracks[index].style.setProperty('--chapter-fill', clamp(p * 3 - index).toFixed(4));
+          if (index === active) tracks[index].setAttribute('aria-current', 'step');
+          else tracks[index].removeAttribute('aria-current');
         });
+        journey.style.setProperty('--particles-opacity', (smooth((phase - .18) / .2) * (1 - smooth((phase - .7) / .25))).toFixed(4));
+        journey.style.setProperty('--scatter', (1 + Math.sin(clamp(phase) * Math.PI) * 2).toFixed(3));
+        journey.style.setProperty('--fall', `${(clamp(phase) * 170).toFixed(2)}px`);
       }
       const sectionBounds = sections.map(section => section.getBoundingClientRect());
       const imageList = [...images];
@@ -142,8 +128,7 @@ export function useScrollExperience() {
     };
     const configure = () => {
       lenis?.destroy();
-      configureStory();
-      configureOpening();
+      configureJourney();
       animations.forEach(animation => animation.cancel());
       animations.clear();
       if (preference.matches) revealTargets.forEach(element => delete element.dataset.scrollReveal);
@@ -155,17 +140,17 @@ export function useScrollExperience() {
     const revealSelector = [
       '.coffee-introduction > *', '.coffee-filter-bar', '.cups-grid > .cup-card', '.coffee-finder',
       '.tasting-heading > *', '.tasting-tabs', '.tasting-cups > article', '.tasting-instructions',
-      '.title-mask > *', '.opening-copy > .study-label', '.opening-bottom',
+      '.journey-manifest > *',
       '.study-section-head', '.experience-heading > *', '.experience-menu', '.experience-photo-stack',
       '.lab-heading > *', '.lab-bench', '.resource-heading', '.reference-drawer',
-      '.footer-inquiry > *', '.study-endmark', '.coffee-story:not([data-enhanced=true]) .story-chapter',
+      '.footer-inquiry > *', '.study-endmark', '.coffee-journey:not([data-enhanced=true]) .journey-chapter',
     ].join(',');
     const revealTargets = new Set<HTMLElement>();
     const runningReveals = new Map<HTMLElement, Animation>();
     const reveal = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
-        if (enhanced && (entry.target as HTMLElement).classList.contains('story-chapter')) {
+        if (enhanced && (entry.target as HTMLElement).classList.contains('journey-chapter')) {
           reveal.unobserve(entry.target);
           return;
         }
@@ -174,7 +159,6 @@ export function useScrollExperience() {
         element.dataset.revealed = 'true';
         delete element.dataset.scrollReveal;
         if (preference.matches || element.contains(document.activeElement)) return;
-        const title = element.parentElement?.classList.contains('title-mask');
         const photograph = element.matches('.experience-photo-stack');
         const card = element.matches('.cup-card, .tasting-cups > article');
         const siblings = [...element.parentElement!.children];
@@ -183,9 +167,9 @@ export function useScrollExperience() {
         const delay = card ? Math.max(0, row.indexOf(element)) * 110 : 0;
         const distance = touch.matches ? 30 : card ? 60 : 48;
         const animation = element.animate([
-          { opacity: 0, transform: title ? 'translateY(105%)' : `translateY(${distance}px)`, ...(photograph ? { clipPath: 'inset(12% 0 0 0)' } : {}) },
+          { opacity: 0, transform: `translateY(${distance}px)`, ...(photograph ? { clipPath: 'inset(12% 0 0 0)' } : {}) },
           { opacity: 1, transform: 'translateY(0)', ...(photograph ? { clipPath: 'inset(0 0 0 0)' } : {}) },
-        ], { duration: title ? 1300 : 1100, delay, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
+        ], { duration: 1100, delay, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
         animations.add(animation);
         runningReveals.set(element, animation);
         void animation.finished.catch(() => {}).finally(() => {
@@ -239,11 +223,10 @@ export function useScrollExperience() {
     document.addEventListener('focusin', showFocused);
 
     const measure = () => {
-      if (openingEnhanced !== (openingRoom.matches && !preference.matches)) configureOpening();
       const nextEnhanced = roomy.matches && !preference.matches;
       if (enhanced !== nextEnhanced) {
         chapters.forEach(chapter => runningReveals.get(chapter)?.cancel());
-        configureStory();
+        configureJourney();
       }
       const nextHeight = header?.offsetHeight ?? 0;
       if (nextHeight !== headerHeight) {
@@ -269,6 +252,17 @@ export function useScrollExperience() {
       else target.scrollIntoView({ behavior: 'instant', block: 'start' });
       schedule();
     };
+    const handleJourneyStep = (event: MouseEvent) => {
+      const button = (event.target as Element).closest<HTMLElement>('[data-journey-step]');
+      if (!button || !enhanced) return;
+      const index = Number(button.dataset.journeyStep);
+      const travel = journey.offsetHeight - journeyStage.offsetHeight;
+      const top = Math.max(0, journey.getBoundingClientRect().top + window.scrollY - headerHeight + travel * index / 2);
+      if (lenis) lenis.scrollTo(top, { duration: 1.3, easing: easeOut });
+      else window.scrollTo({ top, behavior: 'instant' });
+      schedule();
+    };
+    journey.addEventListener('click', handleJourneyStep);
     const handleAnchor = (event: MouseEvent) => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
@@ -326,14 +320,11 @@ export function useScrollExperience() {
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', measure);
       document.removeEventListener('toggle', measure, true);
-      delete opening.dataset.enhanced;
-      opening.removeAttribute('style');
-      openingCopy.inert = false;
-      openingCopy.removeAttribute('aria-hidden');
-      header?.classList.remove('is-past-opening');
-      delete story.dataset.enhanced;
-      chapters.forEach(chapter => { chapter.removeAttribute('aria-hidden'); chapter.removeAttribute('style'); });
-      tracks.forEach(track => track.style.removeProperty('--chapter-fill'));
+      delete journey.dataset.enhanced;
+      journey.removeAttribute('style');
+      chapters.forEach(chapter => { chapter.inert = false; chapter.removeAttribute('aria-hidden'); chapter.removeAttribute('style'); });
+      tracks.forEach(track => { track.removeAttribute('style'); track.removeAttribute('aria-current'); });
+      journey.removeEventListener('click', handleJourneyStep);
       window.removeEventListener('hashchange', handleHash);
       preference.removeEventListener('change', configure);
       touch.removeEventListener('change', schedule);

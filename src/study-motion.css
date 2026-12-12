@@ -2,32 +2,13 @@
 .study-header { position:sticky; top:0; z-index:20; background:#efe0c8ed; backdrop-filter:blur(18px); transition:box-shadow .4s; }
 .study-header.is-scrolled { box-shadow:0 8px 32px #38251a0a; }
 .study-header nav a { position:relative; color:var(--muted); }.study-header nav a::after { content:''; position:absolute; bottom:0; left:0; width:100%; height:1px; background:var(--accent); transform:scaleX(0); transform-origin:left; transition:transform .4s; }.study-header nav a:hover::after,.study-header nav a[aria-current]::after { transform:scaleX(1); }.study-header nav a[aria-current] { color:var(--ink); }
-.reading-progress { height:2px; background:var(--accent); }.title-mask { display:block; overflow:clip; padding-bottom:.15em; margin-bottom:-.15em; }.title-mask>* { display:block; }
+.reading-progress { height:2px; background:var(--accent); }
 .study-button { transition:background .3s,box-shadow .3s; }.study-button::after { content:'↗'; font-size:20px; }.study-button:hover { background:var(--accent); box-shadow:0 7px 20px -10px #38251a60; }
 .study-section-head { position:relative; }.study-section-head::after { content:''; position:absolute; bottom:-1px; left:0; width:60px; height:1px; background:var(--accent); transform-origin:left; }.study-section-head[data-revealed=true]::after { animation:rule-draw 1.2s ease both; }@keyframes rule-draw { from { transform:scaleX(0); } to { transform:scaleX(1); } }
 .experience-choices button { transition:background .4s,color .4s,padding .4s; }
 .reference-drawer>summary { transition:background .3s; }.reference-drawer>summary:hover { background:#fff4de35; }
 .vessel-liquid { transition:y .6s,height .6s; }.lab-vessel { background-image:linear-gradient(#d8ad7708 1px,transparent 1px),linear-gradient(90deg,#d8ad7708 1px,transparent 1px); background-size:26px 26px; }
 .cup-note,.cup-mood,.cup-footer,.collection-note,.brew-intro,.brew-prep li,.brew-prep p,.brew-steps p,.brew-footnote,.brew-facts dt,.brew-method-heading>span { color:var(--muted); }.brew-content>.eyebrow,.brew-source,.brew-finished,.brew-timer button { color:var(--accent); }.brew-completion>i,.step-done .step-check { background:var(--accent); }
-.coffee-story { background:var(--dark); color:var(--light); --accent:var(--highlight); --line:#f5dfbf30; }
-.story-stage { padding:35px max(5vw,calc((100vw - 1360px)/2)); }
-.story-heading { display:flex; justify-content:space-between; align-items:start; gap:25px; padding-bottom:25px; border-bottom:1px solid var(--line); }.story-heading>p:nth-child(2) { font-size:15px; line-height:1.6; }.story-heading>p span { color:#cdb79b; }.story-heading a { font-size:12px; min-height:44px; padding:8px 0; border-bottom:1px solid var(--highlight); }
-.story-chapter { display:grid; grid-template-columns:1fr 1fr; gap:7vw; align-items:center; padding:45px 0; }
-.story-copy h2 { font:400 clamp(42px,4.5vw,72px)/1.05 var(--font-sans); letter-spacing:-.05em; margin:24px 0; }.story-copy h2 em { font:500 1.15em/1.05 var(--font-display); color:var(--highlight); letter-spacing:-.025em; }.story-copy>p:not(.study-label) { font-size:17px; line-height:1.8; max-width:360px; color:#d4c2ab; }.story-measure { display:block; margin-top:30px; font:10px ui-monospace,monospace; text-transform:uppercase; letter-spacing:.13em; color:var(--highlight); }
-.story-photo { height:460px; margin:0; position:relative; overflow:hidden; border:1px solid #d8ad7740; }.story-photo img { object-position:center 58%; }.story-photo figcaption { position:absolute; inset:auto 0 0; padding:35px 20px 20px; font:10px ui-monospace,monospace; background:linear-gradient(transparent,#20150ca3); }
-.story-progress { display:none; }
-.coffee-story[data-enhanced=true] { height:230svh; }
-[data-enhanced=true] .story-stage { position:sticky; top:var(--header-height,86px); height:calc(100svh - var(--header-height,86px)); display:grid; grid-template-rows:auto minmax(0,1fr) auto; gap:24px; padding-block:28px; }
-[data-enhanced=true] .story-chapters { position:relative; min-height:0; }
-[data-enhanced=true] .story-chapter { position:absolute; inset:0; padding:0; pointer-events:none; }
-[data-enhanced=true] .story-chapter:first-child { --chapter-opacity:1; }
-[data-enhanced=true] .story-copy { opacity:var(--copy-opacity,0); transform:translateY(var(--chapter-shift,0px)); }
-[data-enhanced=true] .story-photo { height:100%; opacity:var(--chapter-opacity,0); transform:translateY(var(--photo-shift,0px)); }
-[data-enhanced=true] .story-photo img { transform:scale(var(--photo-zoom,1.06)); }
-[data-enhanced=true] .story-progress { display:flex; gap:30px; padding-top:10px; }
-.story-progress>span { position:relative; flex:1; display:flex; gap:14px; padding-bottom:12px; font-size:12px; border-bottom:1px solid var(--line); color:#d4c2ab; }.story-progress small { font:10px ui-monospace,monospace; color:var(--highlight); }.story-progress i { position:absolute; inset:auto 0 -1px; height:1px; background:var(--highlight); transform:scaleX(var(--chapter-fill,0)); transform-origin:left; }
-@media(max-width:899px),(max-height:719px) { .story-heading { flex-wrap:wrap; }.story-heading>p:nth-child(2) { margin-right:auto; }.story-chapter { gap:35px; }.story-photo { height:350px; } }
-@media(max-width:700px) { .story-stage { padding:30px 6vw; }.story-heading { gap:16px; }.story-heading>p:nth-child(2) { width:100%; order:2; }.story-heading a { margin-left:auto; }.story-chapter { grid-template-columns:1fr; gap:24px; padding:36px 0; border-bottom:1px solid var(--line); }.story-copy h2 { font-size:40px; margin:16px 0; }.story-copy>p:not(.study-label) { font-size:15px; }.story-measure { margin-top:20px; }.story-photo { height:270px; }.story-copy h2 br { display:none; }.story-copy h2 em { display:block; } }
 @media(prefers-reduced-motion:no-preference) { [data-scroll-reveal=pending] { opacity:0; }[data-scroll-reveal=pending]:focus-within { opacity:1; } }
 @media(prefers-reduced-motion:no-preference) and (pointer:fine) { .experience-photo-stack img,.tasting-photo img { translate:0 var(--image-drift,0px); scale:var(--image-scale,1.08); } }
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; }.study-header { backdrop-filter:none; } }
