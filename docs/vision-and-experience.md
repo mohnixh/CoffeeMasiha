@@ -1,74 +1,52 @@
-# CoffeeMasiha — vision and experience development
+# CoffeeMasiha — a welcoming café in the making
 
-Working direction, 9 December 2026. This is a concept and pilot plan, not an operating venue, confirmed programme, or financial forecast.
+Updated 13 December 2026. This is the current direction and replaces the earlier premium, workshop-led positioning.
 
-## Proposition
+## The vision
 
-Coffee is the product; knowledge, participation, and sensory experience are the offering. CoffeeMasiha explores plain, water-based black coffee through provenance, brewing science, craftsmanship, history, and culture. A working brew bench and shared tasting table are the centre of the experience.
+A homely neighbourhood café where good coffee is made in the open and everyone can feel at ease. Coffee and water are the starting point: hot, iced, or opened up with fruit, tonic, and sparkling water. The making is part of the pleasure, without requiring anyone to become an expert.
 
-Premium value should come from thoughtful facilitation, traceable coffee, repeatable comparisons, time to practise, and something useful to take home. Scientific language must make the process understandable; it should never imply that personal preference can be objectively ranked.
+People should be able to come with friends, family, or someone they love; bring a book or laptop; or simply enjoy their own company. The intended character is warm, comfortable, vintage, and quietly continental. Everyday accessibility is a core operating intention, not an exclusive status proposition. No prices are published or promised.
 
-## Audience and invitation
+The coffee remains thoughtful. Introduce the bean, let guests see the grinder and the pour, and answer questions with warmth. Curiosity is an invitation, never an entrance requirement. Educational activities may grow naturally around the counter, but are no longer the main product or the homepage’s organising principle.
 
-Begin with curious coffee drinkers, people interested in design and craft, and small groups who want a facilitated learning experience. Some guests will already brew; others should be able to begin with no technical vocabulary. Describe the learning outcome and equipment requirements clearly before they commit.
+## The coffee direction
 
-Slow consumption requires time and disposable income. Treat that as a constraint to design around, not a badge of superiority. Keep the website’s basic learning tools free. Consider shorter introductory sessions, transparent fees, and a limited number of supported places once pilot economics permit them. Avoid status-based language or assuming expensive equipment is necessary for curiosity.
+- **Something warm:** V60 pour-over, Americano, espresso, French press, and the other preparations in the existing library.
+- **Over ice:** iced Americano, cold brew, Japanese iced coffee, and further cold preparations.
+- **Fruit & fizz:** espresso tonic, orange and coffee soda, blueberry cold brew, and a cranberry/lime/coffee spritz are ideas for development. They are not confirmed recipes or available orders.
 
-## Proposed paid formats
+The existing sixteen home brewing guides retain their recipes, sources, steps, and timers. The new flavour concepts are clearly separated from those guides; illustrative pictures do not claim to show finished signature drinks. Ingredient quantities, service recipes, and the eventual menu still need to be developed.
 
-| Format | Working duration | Experience | Take-home outcome |
-| --- | --- | --- | --- |
-| The origin flight | About 60 minutes | Trace producer/place/process; compare coffees prepared consistently; describe before expressing preference | A personal tasting vocabulary and observation sheet |
-| The brew study | About 90 minutes | Establish a baseline, change one variable, repeat and compare | A repeatable method and brew record |
-| The open table | About 120 minutes | Select a question, work in pairs, compare results and discuss | A shared study record and next experiment |
+## The visitor story
 
-Durations are design assumptions. Pilot group size, coffee selection, accessibility, venue, staffing, dates, and prices still need to be established. Make time for origin stories, the development of brewing practices, and the people whose labour produces coffee; sensory vocabulary alone is not the whole education.
+| Moment | What a visitor should understand | Treatment |
+| --- | --- | --- |
+| Bean → brew → cup | Care begins with the coffee | Preserve the approved sculptural opening, colours, and scroll choreography |
+| Find your cup | There is a coffee for an ordinary day and a playful mood | Three coffee families, short selectable descriptions, optional full brewing library |
+| The cup becomes company | The counter is open and the welcome is easy | At the counter / with your people / time for yourself; one short scene at a time |
+| Take a little home | Learning is available when curiosity calls | Closed tasting, notebook, and roaster drawers |
+| Stay a little longer | This is a place to feel at home | Preserve the sunlit table; gently pull back into the room |
+| A welcome, already | This is a future café, not an operating venue | Personal email invitation; no booking, opening date, or fabricated availability |
 
-## What to borrow from wine and beer
+## Design and motion
 
-- **Provenance:** show the producer, growing place, variety, and processing where documented. Do not invent estate histories or scarcity.
-- **Guided comparison:** offer a clear sequence and shared descriptive language. Separate sensory observations from liking and willingness to pay.
-- **A hosted format:** sell facilitation, preparation, materials, and a meaningful outcome as a complete experience.
-- **A relationship after the session:** give participants their own notes and an optional next learning step. Any follow-up mailing requires their choice.
+Use parchment, espresso, copper, warm wood, and a little muted colour. Preserve the existing logo, opening objects, and cosy table image. Keep headings lyrical and descriptions plain, brief, and welcoming. Avoid exclusive language, academic framing as the default, and the word the founder asked to remove from public copy.
 
-These are design inferences from the sources below, not evidence that coffee customers will pay wine-tourism prices. CoffeeMasiha is not certified by or affiliated with these organisations.
+A fine copper thread follows the left gutter from the opening’s closing moment to the footer. A small bean travels along it with scroll. It stays outside the reading area and shares the existing Lenis frame loop. Section backgrounds meet at matching colours: parchment into a warm sand gradient, then the sunlit room and espresso footer. Alternating photograph positions add rhythm without unrelated layouts.
 
-## Pricing and sustainable operation
+The room has one continuous pull-back through arrival, hold, and departure; reversing scroll reverses it. There is no mid-scene change of zoom direction. Short screens use normal document flow. Reduced-motion and no-JavaScript visitors receive readable, unpinned sections without the moving thread. Touch scrolling remains native.
 
-Start with a few paid pilots in a partner space before committing to a permanent lease. Obtain local quotations and validate willingness to pay with actual paid participation.
+## What is and is not live
 
-For each format, record coffee and water, consumables, facilitator preparation/delivery/cleanup time, venue, equipment allocation, payment costs, marketing, and contingency. Include the founder’s labour. Separate recurring overhead from costs that rise with attendance.
+This is a concept website. Coffee selection, sixteen home brewing guides, recipe timers, the notebook, tasting prompts, and independent roaster links work. Email links open the visitor’s email app. No venue, opening date, ordering, bookings, payment collection, or subscriber database exists. The supplied photographs and generated room are labelled as references or concept imagery, not an operating location.
 
-A working calculation is:
+Before opening, validate the location, service layout, equipment, drink development, staffing, accessibility, and everyday affordability. No operational details should be presented as settled until they are confirmed.
 
-`required revenue = total session cost / (1 - target contribution margin)`
+## Verification — 13 December 2026
 
-`indicative fee per participant = required revenue / expected paid attendance`
+Production build, TypeScript, ESLint, and whitespace checks pass. Desktop review at 1440 × 960 and mobile review at 390 × 844 and 320 × 640 found no horizontal overflow. The original table image remains visible on phones, with the copy and caption separated.
 
-Use a margin between 0 and 1. Use realistic paid attendance rather than full capacity. Account separately for applicable taxes, percentage transaction fees, refunds, and overhead not included in session cost. This is a planning calculation, not a final price. Public fees should only appear after these inputs and fulfilment details are agreed.
+Chrome checks covered warm/iced/fruit selection, an Iced Americano guide with focus containment and restoration, the notebook deep link and its default 288 g water calculation, and the decorative path resizing when the notebook opens. The table scale decreases continuously when moving forward and returns to the same scale at the same position when scrolling back. No runtime errors were recorded.
 
-Potential revenue streams: hosted public tastings, small-group brewing workshops, and commissioned private sessions. Use each as a testable proposition; avoid memberships or permanent retail commitments before repeat demand is established.
-
-## Pilot decisions
-
-1. Choose a location and accessible partner venue; establish equipment, water, hygiene, and facilitator requirements.
-2. Design one repeatable session and a short observation sheet. Identify each coffee’s producer and source wherever verifiable.
-3. Confirm cost and a clear participant offer, including cancellation terms, before collecting payment.
-4. Run small paid pilots. Record attendance, preparation hours, actual costs, participant questions, learning outcomes, and interest in returning.
-5. Revise the format and price using those results. Expand only when delivery quality and economics are repeatable.
-
-## Website implementation
-
-The homepage introduces the philosophy through a short, scroll-controlled bean-to-cup journey and three proposed formats. The brew study calculates water from dose and ratio, supports sensory prompts and a downloadable local notebook. It does not predict extraction or flavour, store personal data, or accept payments. Three starting coffees are visible; an optional library holds all sixteen preparation guides, timers, search, and a coffee finder. Tasting comparisons, the notebook, and independent roaster links live in closed reference drawers. See site-layout-and-motion.md for the page plan and verification.
-
-Experience enquiries open the visitor’s email app. There is no confirmed booking, waiting-list database, or automated follow-up. The supplied photographs communicate the intended process; captions make clear that they do not show an operating CoffeeMasiha venue. Confirm their publication rights before broader marketing reuse.
-
-## Research references
-
-- [WSET Systematic Approach to Tasting](https://www.wsetglobal.com/student-resources/systematic-approach-to-tasting-sat): a structured language for observing and communicating about wine.
-- [SCA Coffee Value Assessment](https://sca.coffee/value-assessment): distinct approaches to descriptive and affective coffee assessment.
-- [World Coffee Research Sensory Lexicon](https://worldcoffeeresearch.org/resources/sensory-lexicon): research-based sensory vocabulary. The site uses original observation prompts, not a reproduced flavour wheel.
-- [Sula vineyard visits](https://sulavineyards.com/visit-sula-vineyards.php): a reference for combining place, process, and hosted tasting.
-- [BrewDog Beer School](https://brewdog.com/pages/beer-school): a reference for a named, guided educational tasting format.
-
-Foundré was an idea reference supplied by the founder. The website’s layout, identity, copy, and interactive tool are an original interpretation of the CoffeeMasiha brief.
+Reduced motion disables Lenis, pinning, the thread, and reveal hiding. No-JavaScript prerendered HTML retains all three opening chapters, the table, and the sixteen-guide reference collection. IDs and anchor targets are valid; no prices or the removed public wording appear in the generated page. The JSON-LD content matches its updated CSP hash.

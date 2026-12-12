@@ -12,8 +12,16 @@ export function useScrollExperience() {
     const progress = document.querySelector<HTMLElement>('.reading-progress');
     const header = document.querySelector<HTMLElement>('.study-header');
     const imageSelector = '.experience-photo-stack, .tasting-photo, .selection-photo';
+    const story = document.querySelector<HTMLElement>('.story-flow')!;
+    const thread = story.querySelector<SVGSVGElement>('.story-thread')!;
+    const threadTrack = thread.querySelector<SVGPathElement>('.story-thread-track')!;
+    const threadInk = thread.querySelector<SVGPathElement>('.story-thread-ink')!;
+    const threadBean = thread.querySelector<SVGGElement>('.story-thread-bean')!;
+    let threadStart = 0;
+    let threadEnd = 1;
+    let threadLength = 1;
+    let storyTop = 0;
     const table = document.querySelector<HTMLElement>('.table-dream')!;
-    const tableStage = table.querySelector<HTMLElement>('.table-stage')!;
     const tableRoom = window.matchMedia('(min-height:700px)');
     let tableEnhanced = false;
     const journey = document.querySelector<HTMLElement>('.coffee-journey')!;
@@ -55,9 +63,42 @@ export function useScrollExperience() {
       tracks.forEach(track => { track.removeAttribute('aria-current'); track.removeAttribute('style'); });
     };
     configureJourney();
+    // Measure only when layout changes. Drawing uses the same clock as Lenis.
+    const measureThread = () => {
+      thread.dataset.enhanced = String(!preference.matches);
+      if (preference.matches) return;
+      storyTop = story.getBoundingClientRect().top + window.scrollY;
+      const top = (element: HTMLElement) => element.getBoundingClientRect().top + window.scrollY - storyTop;
+      const footer = document.getElementById('connect')!;
+      threadStart = top(journey) + journey.offsetHeight - 150;
+      threadEnd = top(footer) + footer.offsetHeight * .65;
+      const stops = [threadStart, top(document.getElementById('cups')!) + 180,
+        top(document.getElementById('experiences')!) + 160, top(document.getElementById('reference')!) + 80,
+        top(table) + table.offsetHeight * .35, top(footer), threadEnd];
+      const small = window.innerWidth <= 700;
+      const xs = small ? [7, 10, 6, 10, 7, 10, 7] : [22, 38, 20, 36, 20, 35, 25];
+      let d = `M${xs[0]} ${stops[0]}`;
+      for (let i = 1; i < stops.length; i++) {
+        const mid = (stops[i - 1] + stops[i]) / 2;
+        d += ` C${xs[i - 1]} ${mid} ${xs[i]} ${mid} ${xs[i]} ${stops[i]}`;
+      }
+      thread.setAttribute('height', String(story.offsetHeight));
+      threadTrack.setAttribute('d', d);
+      threadInk.setAttribute('d', d);
+      threadLength = threadTrack.getTotalLength();
+      threadInk.style.strokeDasharray = String(threadLength);
+    };
     const update = () => {
       const height = window.innerHeight;
       const total = document.documentElement.scrollHeight - height;
+      if (!preference.matches) {
+        const position = clamp((window.scrollY + height * .6 - storyTop - threadStart) / (threadEnd - threadStart));
+        const length = position * threadLength;
+        const point = threadTrack.getPointAtLength(length);
+        threadInk.style.strokeDashoffset = String(threadLength - length);
+        threadBean.setAttribute('transform', `translate(${point.x} ${point.y}) rotate(${25 + position * 360}) scale(${window.innerWidth <= 700 ? .65 : 1})`);
+        threadBean.style.opacity = String(smooth(position * 35));
+      }
       if (enhanced) {
         const rect = journey.getBoundingClientRect();
         const travel = Math.max(1, rect.height - journeyStage.offsetHeight);
@@ -95,10 +136,13 @@ export function useScrollExperience() {
       }
       if (tableEnhanced) {
         const bounds = table.getBoundingClientRect();
-        const p = clamp((headerHeight - bounds.top) / Math.max(1, bounds.height - tableStage.offsetHeight));
-        table.style.setProperty('--table-frame', (3.2 * (1 - smooth(p / .55))).toFixed(4));
-        table.style.setProperty('--table-zoom', (1.03 + .16 * Math.sin(p * Math.PI)).toFixed(4));
-        table.style.setProperty('--table-copy-y', `${((1 - p) * 30).toFixed(2)}px`);
+        // Pull back continuously as the room arrives, holds, and leaves. Reverse
+        // scrolling retraces the same movement; there is no mid-scene zoom reversal.
+        const arrival = clamp((height - bounds.top) / Math.max(1, height - headerHeight));
+        const passage = clamp((height - bounds.top) / Math.max(1, bounds.height + height - headerHeight));
+        table.style.setProperty('--table-frame', (3.2 * (1 - smooth(arrival))).toFixed(4));
+        table.style.setProperty('--table-zoom', (1.14 - .12 * smooth(passage)).toFixed(4));
+        table.style.setProperty('--table-copy-y', `${((1 - smooth(arrival)) * 24).toFixed(2)}px`);
       }
       const sectionBounds = sections.map(section => section.getBoundingClientRect());
       const imageList = [...images];
@@ -147,6 +191,7 @@ export function useScrollExperience() {
       lenis?.destroy();
       configureJourney();
       configureTable();
+      measureThread();
       animations.forEach(animation => animation.cancel());
       animations.clear();
       if (preference.matches) revealTargets.forEach(element => delete element.dataset.scrollReveal);
@@ -252,6 +297,7 @@ export function useScrollExperience() {
         headerHeight = nextHeight;
         document.documentElement.style.setProperty('--header-height', `${headerHeight}px`);
       }
+      measureThread();
       lenis?.resize();
       schedule();
     };
@@ -339,6 +385,11 @@ export function useScrollExperience() {
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', measure);
       document.removeEventListener('toggle', measure, true);
+      delete thread.dataset.enhanced;
+      thread.removeAttribute('height');
+      threadInk.removeAttribute('style');
+      threadBean.removeAttribute('style');
+      threadBean.removeAttribute('transform');
       delete table.dataset.enhanced;
       table.removeAttribute('style');
       delete journey.dataset.enhanced;

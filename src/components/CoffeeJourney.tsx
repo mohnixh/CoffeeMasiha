@@ -1,9 +1,9 @@
 import type { CSSProperties } from 'react';
 
 const chapters = [
-  { id: 'bean', label: 'The bean', first: 'A small bean.', second: 'A whole world.', text: 'From distant soil to a cup in your hands. Black coffee, explored through science, craft, and the senses.', note: 'Origin / character / possibility', link: '#cups', action: 'Find your cup' },
+  { id: 'bean', label: 'The bean', first: 'A small bean.', second: 'A whole world.', text: 'From distant soil to a cup in your hands. Good coffee, made with care, with room for everyone.', note: 'Origin / character / possibility', link: '#cups', action: 'Find your cup' },
   { id: 'brewer', label: 'The brew', first: 'Water, slowly.', second: 'Flavour, unfolding.', text: 'Water finds its way through the bean. A small change in the making, a new note in the cup.', note: 'Weigh / grind / pour', link: '#practice', action: 'Explore the brew notebook' },
-  { id: 'cup', label: 'The discovery', first: 'A closer taste.', second: 'A longer story.', text: 'Aroma, texture, a lingering note. Every cup leaves something to discover.', note: 'Taste / compare / share', link: '#experiences', action: 'Discover the experiences' },
+  { id: 'cup', label: 'The discovery', first: 'A closer taste.', second: 'A longer story.', text: 'Hot, iced, or bright with fruit. A cup to linger over, and a place to feel at home.', note: 'Taste / compare / share', link: '#experiences', action: 'Picture the café' },
 ];
 
 function CoffeeObject({ name, priority = false }: { name: string; priority?: boolean }) {

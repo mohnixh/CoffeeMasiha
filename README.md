@@ -1,6 +1,6 @@
 # CoffeeMasiha
 
-A conceptual coffee brewery and learning space by Mohnish. The website explores black coffee through provenance, science, craftsmanship, and sensory participation. No venue, sessions, or opening date have been announced.
+A future neighbourhood café by Mohnish: water-based coffee, an open brewing counter, and a homely place to work, meet, or simply spend time. No venue or opening date has been announced.
 
 ## Development
 
@@ -18,18 +18,19 @@ npm run lint
 ## Experience
 
 - Warm parchment, espresso, and copper visual identity with original sculptural coffee studies and supplied process photography.
-- Three proposed experience formats with learning outcomes and email enquiries. No bookings, payments, or fabricated availability.
+- A welcoming café story: watch the making, spend time with your people, or find a corner of your own. Email enquiries only; no bookings, payments, or fabricated availability.
 - Interactive filter-brew ratio study, three sensory observation prompts, and a downloadable plain-text notebook. Notes stay in component memory until reload or navigation; no database or analytics collection.
-- A three-choice coffee selector leads to brewing guides and a closed, searchable library of all sixteen preparations. Native brewing dialogs retain step tracking and pauseable timers.
+- Warm, iced, and fruit-and-fizz selections lead to existing brewing guides or clearly labelled future flavour concepts. A closed, searchable library retains all sixteen preparations. Native brewing dialogs retain step tracking and pauseable timers.
 - Optional reference drawers hold three home tasting studies, the brew notebook, and independent bean recommendations.
 - The coffee finder and independent bean library offer further starting points.
-- Independent bean and roaster library with search and filters. Reference prices retain their explicit review date; purchases happen with the roaster.
-- Lenis wheel and anchor scrolling, a continuous bean → brew → discovery sequence, a sticky section-aware header, and staggered card reveals. Native touch scrolling and reduced-motion preferences are respected; deep links open collapsed reference drawers.
+- Independent bean and roaster library with search and filters. The review date is shown; purchases happen with the roaster. No prices are displayed.
+- Lenis wheel and anchor scrolling, a continuous bean → brew → discovery sequence, a traveling copper thread, a gentle table pull-back, a sticky section-aware header, and staggered card reveals. Native touch scrolling and reduced-motion preferences are respected; deep links open collapsed reference drawers.
 
 ## Source
 
 - `src/components/CoffeeJourney.tsx`, `src/journey.css`: bean-mark identity and three layered coffee studies, controlled by scroll or chapter buttons.
-- `src/components/StudyHome.tsx`: connected coffee → optional learning → shared experience → imagined table → contact flow.
+- `src/components/StudyHome.tsx`: connected coffee → open counter and everyday company → optional learning → imagined table → contact flow.
+- `src/components/StoryThread.tsx`: decorative copper path and travelling bean, measured and driven by the shared scroll hook.
 - `src/components/TableDream.tsx`, `src/connected-story.css`: restored sunlit table, bounded scroll zoom, and matching editorial layouts.
 - `src/components/BrewLab.tsx`: ratio calculation, sensory prompts, and note export.
 - `src/study.css`, `src/study-motion.css`: warm identity, responsive layouts, and motion details.
@@ -46,6 +47,6 @@ npm run lint
 - `public/coffee/`: AI-generated recipe illustrations, labelled in the library.
 - `docs/bean-to-cup-design.md`: current video interpretation, implementation, asset prompts, and checks.
 - `docs/site-layout-and-motion.md`: earlier simplification report and measurements.
-- `docs/vision-and-experience.md`: research, audience, proposed formats, pricing method, and pilot plan.
+- `docs/vision-and-experience.md`: current welcoming café vision, menu direction, visitor story, and honest concept boundaries.
 
 The inline JSON-LD hash in the Content-Security-Policy must be regenerated when its content changes. Old visual directions remain available in Git history.

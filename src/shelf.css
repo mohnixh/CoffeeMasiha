@@ -116,8 +116,6 @@
 .shelf-results .shelf-text-button { padding-block: 8px; }
 .bean-brew-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 22px; }
 .bean-brew-tags span { font-size: 12px; padding: 6px 9px; border: 1px solid var(--line); border-radius: 20px; line-height: 1.5; }
-.bean-price { margin-bottom: 10px; font-size: 14px; color: var(--muted); }
-.bean-price strong { font-size: 22px; font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
 .bean-card-scene .bean-photo img { mix-blend-mode: normal; border-radius: 3px; }
 .bean-card-scene .bean-roast-label { background: var(--paper); width: fit-content; padding: 7px 10px; left: 16px; bottom: 16px; }
 .bean-card-scene .bean-number,.bean-card-scene .bean-photo-arrow { background: var(--paper); }

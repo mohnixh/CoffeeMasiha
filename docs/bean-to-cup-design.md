@@ -1,5 +1,7 @@
 # CoffeeMasiha — from bean to discovery
 
+Current positioning and downstream story: see [vision-and-experience.md](vision-and-experience.md), updated 13 December 2026. The earlier concept and generation prompts below record the visual development; the current café is welcoming and everyday, not an exclusive educational destination.
+
 12 December 2026
 
 ## Reference and interpretation
